@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog 02: I wanted a planet, so I built my own engine</title>
+  <meta name="description" content="Why I built Accretion Engine, what I brought over from Unreal and how I draw a spherical planet from orbit down to the ground.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html" aria-current="page">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>Devlog 02:</span> I wanted a planet, so I built my own engine</h1>
+  <p>Last time I ended on this: I wanted a planet, not a bunch of chunks that simulate a planet, and Unreal wasn't giving me what I wanted. So I started building my own engine, Accretion Engine. This post is about that move, what came over from the Unreal planet, and how the new engine makes a planet that is actually a sphere.</p>
+  <p>I also said all that progress was moved over to the engine, and that's true in a specific way. The ideas came over, the lessons came over, and my own ocean math came over. The engine itself was rebuilt from scratch for Accretion. No Unreal or Epic code is in it. The Unreal project was a reference I could read, to copy patterns and ideas, not code. So think of it as the progress moving over, not the project being copied.</p>
+  <figure>
+    <a href="assets/accretion-devlog02-orbit-1080p.png"><img loading="lazy" src="assets/accretion-devlog02-orbit-1080p.png" alt="Blue planet with pale continents and a thin glowing edge against black space."></a>
+    <figcaption>Accretion Engine from orbit, with the atmosphere visible around the rim.</figcaption>
+  </figure>
+  <h2>What came over, and what got rebuilt</h2>
+  <p>The ocean is the clearest carry-over. My ocean math from the Unreal project, the wave spectra (Pierson–Moskowitz, JONSWAP, and TMA), wave spreading, foam and buoyancy, was ported into Accretion, written from the equations. The FFT shaders that evolve the ocean came over the same way. So the sea I was polishing in the last post is the sea in the new engine.</p>
+  <p>The rest was rebuilt for Accretion's own engine: the terrain density field, the spherical octree level of detail, the meshing and its seams, the camera, the renderer and the atmosphere.</p>
+  <p>The geography bake from the Unreal project used a cube-sphere grid, and Accretion's baked geography uses a cube-sphere too.</p>
+  <p>And some things haven't come over yet. Gullies aren't in Accretion. Tectonic plates aren't in. Rivers and drainage exist only as an offline prototype, waiting to be brought into the engine, and there's no lake pass yet. Caves and overhangs are planned for later, and digging into the terrain is designed but not built. So when I say the progress moved over, I mean the foundation and the lessons, not every feature from the Unreal planet.</p>
+  <h2>How Accretion makes a true sphere</h2>
+  <p>The planet is one sphere, centered on the origin. The terrain is a 3D density field in the planet's own frame, and the default radius is 500 km. Here's the core of it:</p>
+  <div class="equation">density(p) = R + H(dir) − |p|, &emsp; dir = <span class="frac"><span>p</span><span>|p|</span></span></div>
+  <p>In plain words: pick any point <i>p</i> in space. <i>|p|</i> is how far that point is from the center of the planet. <i>dir</i> is the direction from the center out to that point, so it's just "where on the planet" you are, with no flat map and no edges. <i>H(dir)</i> is the height of the terrain in that direction, and <i>R</i> is the planet's radius.</p>
+  <p>Density is positive inside rock and negative outside it, and the surface is where density is zero. Set the formula to zero and you get <i>|p| = R + H(dir)</i>: the ground sits at the planet's radius plus the terrain height, in every direction. Because the noise is sampled on the direction, the terrain wraps all the way around the sphere. There's no seam where a map would run out, and no pole where a projection pinches.</p>
+  <p>There's also a small radial detail layer that adds fine variation on top, limited near the shore so it can't push ground across the waterline.</p>
+  <figure>
+    <a href="assets/accretion-devlog02-ocean-horizon-1080p.png"><img loading="lazy" src="assets/accretion-devlog02-ocean-horizon-1080p.png" alt="Sunlight on blue water below a gently arcing, hazy horizon."></a>
+    <figcaption>About 2.5 km up over the ocean. You can just see the horizon curve.</figcaption>
+  </figure>
+  <h3>Where the big shapes come from</h3>
+  <p>The macro relief is built from two noise layers, sampled on a slightly warped direction:</p>
+  <div class="equation">dir′ = dir + w warp(dir)</div>
+  <div class="equation">H = A<sub>c</sub> fbm(dir′ f<sub>c</sub>) + A<sub>m</sub> ridged(dir′ f<sub>m</sub>) landMask</div>
+  <p>The warp nudges the direction before sampling, so the shapes don't look too regular. The first term is fractal noise for the broad continents, with a default amplitude of 1,000 m. The second is ridged noise for the mountains, with a default amplitude of 3,500 m, and it's multiplied by a land mask so mountains show up on land. The frequencies default to 2 and 12 cycles per radius.</p>
+  <p>The baked geography is a different terrain model. It stores macro heights on a cube-sphere grid with up to 256 segments per face, and each cube point is mapped onto the sphere by normalizing it. Heights are blended with a smooth kernel weighted by distance across the sphere, so the borders between cube faces blend the same way as the middle of a face:</p>
+  <div class="equation">w(t) = (1 − t)⁴ (4t + 1)</div>
+  <p>The sea level is fitted so that connected ocean covers a target share of the surface, 70% by default. Water only floods places that are connected to the sea, with checks on the ridges between grid points so it doesn't leak over a sill. Then the summits are lifted so the highest peaks reach about 3,000 m above sea level.</p>
+  <h2>Seeing the whole planet without drowning in detail</h2>
+  <p>The level of detail is an octree: one cube around the planet, split eight ways at a time, and split again as you get closer. Empty space and solid rock are skipped, using a shell around the surface bounded by the planet's radius plus or minus the most the terrain can move. The finest voxels are 1 m.</p>
+  <p>A node splits when its error on screen goes over 10 pixels:</p>
+  <div class="equation">screenError = <span class="frac"><span>geometricError · projScale</span><span>distance</span></span> &gt; 10 px</div>
+  <p>Which means a chunk far away is allowed to be coarse, because its error takes up fewer pixels, and a chunk close to you gets split until it's detailed enough. On a sphere there's an extra piece of that error: a flat mesh sags below the curved surface, and the bigger the chunk, the more it sags.</p>
+  <div class="equation">e<sub>sphere</sub> = <span class="frac"><span>h²</span><span>8R</span></span></div>
+  <p>Where neighboring chunks are at different detail levels, they can differ by at most one level, and the gap is closed with Transvoxel. Each chunk is an interior mesh plus a transition strip along its border. I chose Transvoxel over skirts back on December 1.</p>
+  <p>Chunks hidden behind the planet get culled, using a horizon cone around a solid inner sphere.</p>
+  <h2>Big planet, small numbers</h2>
+  <p>A 500 km planet is a problem for precision, because the numbers get big and the details get small. So world positions are stored as 64-bit doubles. For drawing, each chunk's position relative to the camera is computed in double and converted to float once:</p>
+  <div class="equation">relOrigin = chunkOrigin − cameraPos</div>
+  <p>The view is camera-relative too, and depth uses reversed-Z with an infinite far plane, which helps precision across huge distances.</p>
+  <p>And on a planet, up isn't one direction. Up depends on where you're standing:</p>
+  <div class="equation">up = <span class="frac"><span>p</span><span>|p|</span></span></div>
+  <p>The camera builds its local east, north and up frame from that, and effects use radial up too. There's no player controller yet, and the 9.81 m/s² gravity, pointing toward the center, is provisional.</p>
+  <h2>Sky, day and night</h2>
+  <p>The atmosphere is physically based, following Hillaire's 2020 model, 30 km thick, with an analytic sun disc. Day and night come from the planet spinning, and the spin angle is worked out from the simulation tick instead of being added up frame by frame:</p>
+  <div class="equation">angle = <span class="frac"><span>(tick mod dayTicks) + α</span><span>dayTicks</span></span> + phase</div>
+  <p>The ocean is drawn on a sphere at sea level, with the FFT waves near the camera fading into a smooth sphere toward the horizon.</p>
+  <h2>How it got here</h2>
+  <ul>
+    <li><strong>December 1:</strong> the early decisions were written down: units, double precision, a 500 km default radius, and Transvoxel over skirts.</li>
+    <li><strong>December 3:</strong> the first commit. It already had the 500 km voxel planet, octree level-of-detail streaming with Transvoxel seams, and the editor.</li>
+    <li><strong>December 4:</strong> the atmosphere and the ocean landed, along with GPU-driven drawing and particles.</li>
+    <li><strong>December 5 to 11:</strong> the baked geography came over, level of detail driven by on-screen error, shore fixes for the ocean, and the material and effects editors.</li>
+    <li><strong>December 12:</strong> a checkpoint with the material and effects editors and the terrain modules: the geography grid, macro relief, ocean coverage and surface detail.</li>
+  </ul>
+  <h2>What's rough</h2>
+  <p>It's not done, and some of it is rough. Coastlines look stair-stepped from orbit. Up close, the coasts look flat until the surface detail lands, and shorelines come out straight where a smooth slope meets the sea. Terrain loads slower since the new model, about 1.5 to 2 times slower. There are still "dashes on the horizon" to chase down, and when planets spin, only the active planet draws correctly.</p>
+  <p>Still to build: caves, digging, rivers and lakes, gullies, clouds, a real sun, and a mix of static and dynamic level of detail.</p>
+  <figure>
+    <a href="assets/accretion-devlog02-surface-land-1080p.png"><img loading="lazy" src="assets/accretion-devlog02-surface-land-1080p.png" alt="Pale green ground stretching to a low horizon under a clear blue sky."></a>
+    <figcaption>The surface over land, a fairly flat highland plain.</figcaption>
+  </figure>
+  <h2>See you in the next one</h2>
+  <p>So that's where Accretion Engine stands. The planet is a real sphere now, the ocean came with me, and the engine underneath is mine. There's a lot still missing, the gullies and rivers especially, but the foundation is the one I actually wanted. Next time I'll get into whatever part of this is fighting me the most.</p>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More posts">
+    <a rel="prev" href="devlog-01.html">← Devlog 01</a>
+    <a href="index.html">Showcase</a>
+    <a rel="next" href="devlog-03.html">Devlog 03 →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accretion Engine — Dev Log &amp; Showcase</title>
+  <meta name="description" content="I’m Kaleb Washington, solo developer of Accretion Engine. See the planet from orbit to the shore and read my dev logs.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html" aria-current="page">Showcase</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="planet" aria-hidden="true"></div>
+    <div class="intro">
+      <div class="eyebrow">Dev Log &amp; Showcase</div>
+      <h1>Accretion Engine</h1>
+      <p>I’m Kaleb Washington. I’m building my own game engine because I want a planet I can see from orbit, fly down to and walk around on.</p>
+      <p>Here’s where I’m at and what it took to get here.</p>
+      <div class="actions"><a href="devlog-03.html">Read Devlog 03 <span aria-hidden="true">→</span></a><a href="#logs">All dev logs <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <section class="showcase">
+    <h2>What the engine does right now</h2>
+    <p class="status">All ten looks are in the development branch as of December 28, 2026.</p>
+    <section class="group">
+      <h3>Ocean &amp; Breaking Waves</h3>
+      <div class="grid">
+        <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Waves breaking toward the shore" poster="assets/waves-t7-windy-front_02.png" src="assets/waves-t7-windy-front.mp4"></video>
+    <figcaption>Waves curl over at the beach. The foam drifts and fades after they break.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/waves-t7-swell-front_02.png"><img loading="lazy" src="assets/waves-t7-swell-front_02.png" alt="A broad white breaker spreading over the shallows under a clear sky."></a>
+    <figcaption>That wide band of foam forms where the waves squeeze the surface together.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/look-1-sea.jpg"><img loading="lazy" src="assets/look-1-sea.jpg" alt="Three sunlit ocean views with the old light above two new color settings."></a>
+    <figcaption>The top view is the old sea. Below it, the sea shares the land’s skylight and cloud shade. The greener color shows up best in the sun.</figcaption>
+  </figure>
+      </div>
+    </section>
+    <section class="group">
+      <h3>Stamp-Based Terrain &amp; Valleys</h3>
+      <div class="grid">
+        <figure>
+    <a href="assets/look-2-land.jpg"><img loading="lazy" src="assets/look-2-land.jpg" alt="Mountain slopes before and after gullies, above two views of a curved beach."></a>
+    <figcaption>I build mountains from height maps of real places. You can see the new gullies above and the smoothed far shore below. That beach is on a sea bay.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/look-8-valleys.jpg"><img loading="lazy" src="assets/look-8-valleys.jpg" alt="A broad grassy valley between hills, seen from above and from the valley floor."></a>
+    <figcaption>The long, joined valleys are dry. They get wider and deeper as the area draining into them grows.</figcaption>
+  </figure>
+      </div>
+    </section>
+    <section class="group">
+      <h3>Trees &amp; Forests</h3>
+      <div class="grid">
+        <figure>
+    <a href="assets/big26-walk.webp"><img loading="lazy" src="assets/big26-walk.webp" alt="A walk through grass past widely spaced trees."></a>
+    <figcaption>As I walk closer, each tree blends from a flat picture through progressively more detailed models.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/look-7-trees.jpg"><img loading="lazy" src="assets/look-7-trees.jpg" alt="Trees in a meadow in sunshine, under clouds, in driving rain and at night."></a>
+    <figcaption>The same trees in different light. I had to fix the distant trees getting brighter than the ones up close under a low sun.</figcaption>
+  </figure>
+      </div>
+    </section>
+    <section class="group">
+      <h3>Sky, Clouds, Storms &amp; Night Sky</h3>
+      <div class="grid">
+        <figure>
+    <a href="assets/look-4-light.jpg"><img loading="lazy" src="assets/look-4-light.jpg" alt="Cloud shadows from above and three views of daylight across grass."></a>
+    <figcaption>Clouds cut down the direct sun and give some of it back as soft light from all around.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/look-3-storm.jpg"><img loading="lazy" src="assets/look-3-storm.jpg" alt="Slanting rain and fog over dark ground with a bright lightning bolt in the lower left view."></a>
+    <figcaption>Heavy rain brings fog. Lightning lights up the fog, the clouds and the ground.</figcaption>
+  </figure>
+        <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Day turning to night over a grassy plain" poster="assets/planets-day_into_night_01.png" src="assets/planets-day_into_night.mp4"></video>
+    <figcaption>The planet turns under the sky. That’s what gives me day and night.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/big8-turning.webp"><img loading="lazy" src="assets/big8-turning.webp" alt="Stars moving across the night sky as seen from the turning planet."></a>
+    <figcaption>The stars rise and set as the ground turns under them.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/look-6-night.jpg"><img loading="lazy" src="assets/look-6-night.jpg" alt="A bright band of stars among green, purple and red nebulae."></a>
+    <figcaption>The world seed gives me the galaxy band, eight nebulae and 42,000 stars.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/planets-full_moon_night_02.png"><img loading="lazy" src="assets/planets-full_moon_night_02.png" alt="A dark field beneath a blue night sky with a faint angular ring of stars."></a>
+    <figcaption>Some of the rings in the night sky still look drawn. I’ve got work left to do there.</figcaption>
+  </figure>
+      </div>
+    </section>
+    <section class="group">
+      <h3>Snow &amp; Lit Smoke</h3>
+      <div class="grid">
+        <figure>
+    <a href="assets/look-5-snow.jpg"><img loading="lazy" src="assets/look-5-snow.jpg" alt="Snowy slopes with pronounced blue shading toward the sun and a flatter white surface facing away."></a>
+    <figcaption>The snow looks flatter with the sun behind me. Most of the shaded sides of those little bumps face away from me.</figcaption>
+  </figure>
+        <figure>
+    <a href="assets/look-10-smoke.jpg"><img loading="lazy" src="assets/look-10-smoke.jpg" alt="A plume over grass, pale at noon, orange at sunset and dark in rain and at night."></a>
+    <figcaption>Each puff picks up the light where it is. A clear sunset turns it orange, and storm clouds cut out the direct sun.</figcaption>
+  </figure>
+      </div>
+    </section>
+    <section class="group">
+      <h3>Poured Water</h3>
+      <div class="grid">
+        <figure>
+    <a href="assets/look-9-poured-water.jpg"><img loading="lazy" src="assets/look-9-poured-water.jpg" alt="A teal pool spreading over a low rim into a second depression."></a>
+    <figcaption>I pour water into one hollow. It fills, runs over the lowest part of the rim and starts filling the next one.</figcaption>
+  </figure>
+        <div class="note"><p>All the water knows about is the square of ground it’s on and what’s happening at the edges. That’s enough to get it down a mountainside.</p><a href="devlog-03.html">How poured water works →</a></div>
+      </div>
+    </section>
+  </section>
+  <section id="logs">
+    <h2>Dev logs</h2>
+    <div class="cards">
+      <a href="devlog-01.html">
+        <span>Devlog 01</span>
+        <h3>Pulling my hair out on a 40 km planet</h3>
+        <p>I started with a whole voxel planet in Unreal and ended up taking a break from the planet to figure out mountains.</p>
+      </a>
+      <a href="devlog-02.html">
+        <span>Devlog 02</span>
+        <h3>I wanted a planet, so I built my own engine</h3>
+        <p>I brought my ocean math with me and rebuilt the engine around a sphere.</p>
+      </a>
+      <a href="devlog-03.html">
+        <span>Devlog 03</span>
+        <h3>Ocean, Breaking Waves, and Poured Water</h3>
+        <p>I fixed the light on the sea and got water to run from one hollow into the next.</p>
+      </a>
+    </div>
+  </section>
+</div>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

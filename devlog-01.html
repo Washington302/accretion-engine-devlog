@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog 01: Pulling my hair out on a 40 km planet</title>
+  <meta name="description" content="How I built a 40 km voxel planet in Unreal, fought the terrain and worked out where the ocean foam goes.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="devlog-01.html" aria-current="page">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>Devlog 01:</span> Pulling my hair out on a 40 km planet</h1>
+  <p>I've been waiting for Hello Games' <em>Light No Fire</em> the way some people wait for a season finale. In the meantime I started building a planet of my own, in Unreal Engine 5.8, in my spare time. Which is a terrible hobby if your goal is peace of mind, and honestly a pretty good one if your goal is to understand why a game like that is so hard.</p>
+  <p>I'm doing this solo, on a planet that's 40 kilometers in radius, with peaks around 3 kilometers high. And I am already pulling my hair out. So imagine Hello Games doing the same thing, but at astronomical scale. That's what makes me hyped for <em>Light No Fire</em>, unironically. Every time a distant ridge comes into focus, I get a tiny little sample of the feeling I want from that game, and a much louder reminder of how much work is sitting behind it.</p>
+  <p>I'll be talking about the ideas and the math here, not the code. The clips and screenshots will go in as I capture them.</p>
+  <h2>What this is</h2>
+  <p>So, the world is a voxel planet. There's a density field, solid on one side of the surface and empty on the other, and that gets turned into a mesh with marching cubes, and then streamed in chunks around the player. Collision, normals, and a whole ladder of detail, all of that hangs off that same field.</p>
+  <p>The bake I've been aiming at gives about 3 km of relief, which is already enough for a mountain to punch right through a low cloud deck. And the forty kilometers is a test radius, not a ceiling. Local features are supposed to keep useful sizes as the world grows. Because the thing I care a lot about is standing somewhere and actually believing the land continues. Not a skybox mountain. An actual ridge you can see way far off, and then walk to.</p>
+  <h2>The long way around</h2>
+  <p>Now, I did not start with a nice quiet hill and work my way up. No, I started with a whole planet. Of course I did.</p>
+  <p>The first big pass was a planet-scale bake: tectonic plates, climate, and hydrology. Plates get seeded around the sphere, and they drive uplift where they converge. Climate, so temperature, moisture, rainfall, classifies that geography, but it isn't allowed to rewrite the ground. And hydrology asks where water would actually go: downhill routing, flow accumulation, an ocean mask, lakes in closed basins, in the spirit of D8 flow and priority-flood filling.</p>
+  <p>Then on top of that I tried regional detail layers, and then authored landforms, mountains, hills, mesas, blended by a selector. And that is the part that really went sideways.</p>
+  <p>For a while each landform carried its own ground height, so the borders between them turned into 35 to 65 meter walls. Then I stacked masks, height profiles, and relief curves until the land was tuned into near-featureless plains, which, great. And then I made the opposite mistake, and inflated the surface-character layer until it was doing the job of the mountain range. In one measured patch I had about 223 meters of relief across a 1.2 kilometer square, and almost none of it was organized into a range, or a valley, or a floor. Because large relief is not the same thing as large <em>organized</em> relief. It just looks like noise that happens to be very tall.</p>
+  <p>So, two lessons, boiled down:</p>
+  <ol>
+    <li><strong>One layer has to own the big shape.</strong> Kilometre-scale elevation needs a single author. If every new idea is just a multiplier on someone else's output, you can't tell who's actually responsible for a mountain.</li>
+    <li><strong>A mask may only spend its own budget.</strong> A gully pass can cut gully-sized notches. It does not get to scale the mountain. A terrace pass can flatten a mesa top. It does not get to flatten the range.</li>
+  </ol>
+  <p>The gully work is inspired by Rune Skovbo Johansen's <em><a href="https://blog.runevision.com/2026/03/fast-and-gorgeous-erosion-filter.html">Fast and Gorgeous Erosion Filter</a></em> (March 2026), which builds on earlier Shadertoy work by Clay John and Felix Westin ("Fewes"). It's not a rainfall simulation. It's downhill stripes, repeated at half size and steered by the slopes they just created, and each point gets evaluated on its own. The filter should add detail to a mountain that already exists. It should never be the thing inventing the mountain.</p>
+  <h2>Where it stands right now</h2>
+  <h3>Seeing 33 kilometers, and then walking there</h3>
+  <p>So, terrain now has a level-of-detail ladder, levels 0 through 8, reaching a horizon of about 33 kilometers. Close to you the ground is fine. Farther out the same landscape keeps existing, just with coarser steps, so a ridge on the horizon is a real piece of the world and not a painting.</p>
+  <p>And honestly, I just took a long run across that span. Being able to see something in the distance, vaguely, because of how far away it is, and then actually run over there and watch it come into view, is such a godsend. I'm really happy. That was the feeling I wanted out of the whole streaming problem, and it works.</p>
+  <h3>An ocean that is actually simulated</h3>
+  <p>The water is a statistical FFT ocean in the tradition of Jerry Tessendorf's <em>Simulating Ocean Water</em> (SIGGRAPH course notes, 2004 revision). Basically, a wave spectrum becomes a height field through an inverse FFT, and then "choppy" horizontal displacement sharpens the crests.</p>
+  <p>The spectrum I'm using is JONSWAP (Hasselmann et al., 1973, from the Joint North Sea Wave Project), which is a fetch-limited shape built on the fully developed Pierson–Moskowitz sea:</p>
+  <div class="equation">S(ω) = <span class="frac"><span>αg²</span><span>ω⁵</span></span> exp(−<span class="frac"><span>5</span><span>4</span></span> (<span class="frac"><span>ω<sub>p</sub></span><span>ω</span></span>)⁴) γ<sup>r</sup>,<br>r = exp(−<span class="frac"><span>(ω − ω<sub>p</sub>)²</span><span>2σ²ω<sub>p</sub>²</span></span>)</div>
+  <p>The peak enhancement <i>γ<sup>r</sup></i> is JONSWAP's addition, because a limited stretch of wind grows a sharper peak than a fully developed ocean.</p>
+  <p>Foam is the part I'm still polishing. Tessendorf's §4.6 associates breaking with the Jacobian of the choppy displacement. So when waves get squeezed together and start to fold, that Jacobian drops, and that's where fresh foam gets born, with a soft ramp rather than a hard on/off:</p>
+  <div class="equation">breaking = saturate((threshold − J) / softness)</div>
+  <p>Noise only breaks up the edges of foam that already exists. It doesn't decide where the foam goes. And coverage is tied to wind, in the spirit of Monahan and O'Muircheartaigh (1980): how much of the sea should be white at a given wind speed, not some unexplained cutoff. The streaks you want only exist if the foam remembers the last frame, fades with a frame-rate-independent decay, and drifts a little with the wind:</p>
+  <pre><code>foam = max(foam_previous * exp(-dt / decay_time), new_breaking)</code></pre>
+  <p>Getting that to look right is still in progress. Because if any part of that chain is even slightly wrong, you don't get sea foam. You get a tiled noise blob, or a white sheet, or sparkly bits that were never foam to begin with.</p>
+  <h2>Why I stepped off the planet for a bit</h2>
+  <p>So, the bake, the regional layers, and the whole job of fitting this back onto a sphere are paused. Not thrown away, paused. What I want is broad mountain tops, clear valleys, and land that is obviously a mountain, or obviously rolling hills, or obviously flatter ground. And fighting that out on the planet, through the bake and the regional fitting at the same time, was a really good way to not know which layer was to blame.</p>
+  <p>So I'm building infinite standalone terrain first: a live height field, no snapshot, no baked height map, just the math, sampled as the chunks stream in. Once I have a world that looks good and generates as far as I want to walk, I'll go back to fitting that onto the planet.</p>
+  <p>The current base is plain fractal Perlin noise, a short octave sum, 6 km on the first wavelength, persistence 0.4, put through a rounded response instead of a clipped one:</p>
+  <div class="equation">H = 1000 m · max(n, 0)²</div>
+  <p>The square keeps a zero derivative where the lows meet the flats, and it rises smoothly toward rounded tops. The 1000 m is a construction scale, not a lid, so typical summits in this sandbox sit lower. And negative noise becomes a flat floor, which is where the broad lows come from. Then the gullies run on that base, and only on ground that is clearly a mountain, not on every rock with a slight ledge.</p>
+  <h2>What's next</h2>
+  <p>The direction I want to try for terrain character is: keep that one big elevation layer in charge, and decide the rest from measurements of the layer itself. Height above a local floor, slope of the smooth base, maybe curvature for the flat tops. So high, steep ground gets gullies. High, flat tops can pick up mesa terracing. Mid heights get hill detail. Low and flat stays plains. And the valleys are just the low parts of the same layer. Each mask only spends its own budget, and if it works, the bake can later replace that big elevation layer without inventing a whole new selector.</p>
+  <p>Then, after the ground looks like a place, comes the rest of the living world, in this order:</p>
+  <ul>
+    <li><strong>Scatter.</strong> Rocks, trees, shrubs, leaf litter. Seasons should change how that vegetation is drawn, leaf color, leaf fall, snow on branches, without rebuilding the world.</li>
+    <li><strong>Weather.</strong> Unreal's built-in volumetric clouds and sky atmosphere, with a custom cloud material, on a few coarse maps that change slowly. Storms should have a life: a build-up, when the sky fills and the tops climb and darken and it isn't really raining yet; a mature phase with rain or snow; then a fade.</li>
+    <li><strong>Snow and wetness.</strong> Snow is a depth, not a season switch. It accumulates when it falls, and it only melts above freezing, so it can pack through a cold stretch and recede in the thaw. Rain sets the ground wet, and then the wetness dries off over a short in-game time, faster when it's warm, sunny, or windy.</li>
+    <li><strong>Ocean integration.</strong> The sea already exists as its own simulation. Later it should read the live wind from weather and sit on the planet properly, instead of living in a test flood.</li>
+  </ul>
+  <h2>See you in the next one</h2>
+  <p>So yeah, that's the state of the platform, mid-hobby, mid-hair-pull. The distant terrain works, the ocean is real enough to argue with, the foam is not done, and the ground is finally a sandbox I can actually learn in.</p>
+  <p>If you like this kind of thing, the math behind a crest, or why a valley is harder than a hill, stick around.</p>
+  <p>Because here's the thing. I wanted a planet, not a bunch of chunks that simulate a planet, and Unreal wasn't giving me what I wanted. So I started building my own engine, Accretion Engine, and that's what this dev log is really going to be about from here on out. The lessons I learned on the Unreal planet, and my ocean work, carried into the new engine. The Unreal planet is the origin story, and Accretion Engine is the rest of it.</p>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More posts">
+    <a href="index.html">Showcase</a>
+    <a rel="next" href="devlog-02.html">Devlog 02 →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

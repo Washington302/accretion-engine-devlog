@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog 03: Ocean, Breaking Waves, and Poured Water</title>
+  <meta name="description" content="How I fixed the light on my ocean and got water to fill a hollow, spill over the rim and run down a mountainside.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html" aria-current="page">Devlog 03</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>Devlog 03:</span> Ocean, Breaking Waves, and Poured Water</h1>
+  <p>I can get a wave to curl over and break at the beach. I can put something in the ocean and have it float on that wave. So what happens if I take some water and pour it on the side of a mountain?</p>
+  <p>Well, up until now I had a whole ocean and I couldn’t do that.</p>
+  <p>I can now. And honestly, the part I’m really happy with is watching the water fill one low spot, find its way out and start filling the next one. I’ll get to why in a bit.</p>
+  <p>The new look for the sea and poured water are both in the development branch as of December 28, 2026.</p>
+  <h2>What was already working</h2>
+  <p>The FFT ocean I talked about in the first post came over to Accretion. I have three repeating tiles of waves, 1024, 128 and 16 meters wide. The graphics card works those out with a Fourier transform, and the physics uses those same waves. Which is fairly important if I want something to float on the water I’m actually looking at.</p>
+  <figure>
+    <a href="assets/waves-t7-windy-front_02.png"><img loading="lazy" src="assets/waves-t7-windy-front_02.png" alt="A green-blue wave with a strip of white foam across its crest, seen head-on."></a>
+    <figcaption>Looking straight out from the beach as a wave breaks.</figcaption>
+  </figure>
+  <p>At the beach the waves curl over and break. Where the waves squeeze the surface together, you get fresh foam. Then it drifts and fades. So if you look along the beach you can see quite a bit of foam left over behind a breaking wave.</p>
+  <figure>
+    <a href="assets/waves-t7-windy-beside_03.png"><img loading="lazy" src="assets/waves-t7-windy-beside_03.png" alt="White foam trailing along the shore with a rolling crest to the left and sand to the right."></a>
+    <figcaption>The view down the beach. You can see the streaks the foam leaves behind.</figcaption>
+  </figure>
+  <p>And the sunlight actually goes through those waves. The moving bright lines you get on the bottom of the sea come from the waves overhead.</p>
+  <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Wind-driven waves breaking toward the beach" poster="assets/waves-t7-windy-front_02.png" src="assets/waves-t7-windy-front.mp4"></video>
+    <figcaption>Watch the foam after the crest breaks. It keeps moving as it fades.</figcaption>
+  </figure>
+  <h2>The sea had its own skylight</h2>
+  <p>So if you look at the difference in the water here, how much of that do you think came from changing the waves?</p>
+  <p>I didn’t change the wave model at all. Most of what I changed was the light.</p>
+  <figure>
+    <a href="assets/look-1-sea.jpg"><img loading="lazy" src="assets/look-1-sea.jpg" alt="Three views into the sun across the same stretch of water, with a greener foreground in the bottom panel."></a>
+    <figcaption>The old lighting is at the top. Below it I’ve got the new lighting with the water set to blue, then greener.</figcaption>
+  </figure>
+  <p>Somehow I’d ended up with a skylight for the ocean that was about eight times as strong as the one I was using on land. I could have the sky completely clouded over and the water would be brighter than the clouds above it. Which, great.</p>
+  <p>The land and the sea share the same sky and cloud shade now. If you look at a reflection and there’s a cloud in that direction, you see the cloud. It covers up the sky behind it.</p>
+  <p>The sun glitter was a separate aggravation. I was measuring the slope of a wave along the sides of the tile, then using those measurements as if one side ran east and the other ran north. Where does that assumption get me into the most trouble? Around the poles. Which is, of course, where I put my test beach.</p>
+  <p>Anyway, that’s why I was getting those pale, flat patches. Now the sunlight breaks up along the waves. I also gave the fresh foam some shading and bubbles, and I can change the color of the water while the engine’s running. I like it a little greener. It’s pretty obvious in the sun and you can hardly tell under the clouds.</p>
+  <h2>What I still have to fix</h2>
+  <p>The tiles are cheap, but if you pick out a pattern you can see it repeat. And I only do one lookup per direction for the mirrored clouds. I don’t trace all the way through the cloud for the reflection. I’ve set the brightness by eye.</p>
+  <p>On my laptop in fair weather I got 5.12 ms before the slope and foam changes and 5.18 ms after. I still haven’t compared the spray and foam at night.</p>
+  <p>And I made the same direction mistake with the sideways movement of the water. It hardly shows out at sea. I’ll fix that one when I get back into breaking waves.</p>
+  <h2>Pouring water on a mountain</h2>
+  <p>Here’s the part I was talking about earlier. Look at where the water comes out of that first hollow.</p>
+  <figure>
+    <a href="assets/look-9-poured-water.jpg"><img loading="lazy" src="assets/look-9-poured-water.jpg" alt="A shallow teal pool on the left, then a narrow spill connecting it to a deeper blue pool on the right."></a>
+    <figcaption>The first hollow fills up to the low point on its rim. Water runs over there and starts filling the next one.</figcaption>
+  </figure>
+  <p>There’s nothing in the engine that knows what a hollow is. I didn’t have to find the low point on the rim or tell the water when to spill over it.</p>
+  <p>I divide the ground up into squares about a meter across. Each square knows how high the ground is, how much water is standing on it and how fast water is crossing each edge. Twenty times a second the water gets pushed toward the lower water level, and it keeps its speed.</p>
+  <p>The important part there is the water level. The ground at the bottom of that first hollow is still lower than the rim. But keep putting water in it and eventually the top of the water is higher than the lowest part of the rim. So out it goes. All I had to do was move water between neighboring squares.</p>
+  <p>I keep the amounts in whole numbers. One unit is 1/65536 of a cubic meter, so I don’t lose any water to rounding. This runs on the processor and I get the same result every time I run the same build.</p>
+  <p>I poured 300 m³ on a mountainside and it took about five minutes to settle, with about 6% dried up. While it was moving, a step took 0.45 ms on average on my laptop, 3.3 ms at most. Once it settles I spend no simulation time on it.</p>
+  <p>Springs work too. A spring puts out water up to a set supply, then keeps the stream going with that same water.</p>
+  <h2>Where that falls apart</h2>
+  <p>I only get one water height per square. So there goes my curling wave. No splashes either. I cap the speed at 1.4 times the speed of the water’s own waves, with an upper limit of 8 m/s. That keeps steep streams smooth. Real rapids are a lot wilder. Beyond 512 meters from the viewpoint the water waits.</p>
+  <p>What you see is plain opaque color. Teal where it’s shallow, blue where it’s deep, whiter where it’s moving fast. No reflections, waves or real foam. You can’t swim in it yet, things don’t float in it and I’m still pouring it with a command.</p>
+  <p>Water doesn’t dig itself a bed either. Put a spring on a smooth slope and you get a wide, thin sheet of water.</p>
+  <h2>What’s planned</h2>
+  <p>I want to give ponds and streams the look of the sea. Digging, dams that break, rivers, large lakes and springs players can make are all still plans. I’d also like to keep track of a flood with numbers so it can keep going when nobody’s anywhere near it.</p>
+  <p>For now I’m pretty happy watching that second hollow fill up.</p>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More posts">
+    <a rel="prev" href="devlog-02.html">← Devlog 02</a>
+    <a href="index.html">Showcase</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>
