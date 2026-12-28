@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog 04: Stamp-Based Terrain, Gullies, Valleys, and Forests</title>
+  <meta name="description" content="How I carved gullies into real mountain shapes, joined dry valleys and got trees to change shape gradually as I walk.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html" aria-current="page">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>Devlog 04:</span> Stamp-Based Terrain, Gullies, Valleys, and Forests</h1>
+  <p>If you follow one of my valleys downhill, where do you end up? I’d have guessed the sea more often than not.</p>
+  <p>Well, I checked three worlds. Most of the land drains into a hollow with no way out. To explain how I ended up with that many bowls, I need to back up a bit.</p>
+  <p>The gullies, joined valleys, gentler low land, smoother distant shores and the changes to how trees blend are in the development branch as of December 28, 2026.</p>
+  <h2>Where I get my mountains</h2>
+  <p>I start with a smooth height map with points about 3 km apart. That gives me the continents, the coastlines and the places I can put mountains. The world seed decides where everything goes. I don’t place any of it by hand.</p>
+  <p>Now, if you remember me fighting with noise trying to get something that looked like a mountain, here’s where I ended up. I took height maps of 23 real places. I call those stamps. The seed picks where they go, turns them, mirrors them, scales them and blends them together. So I get an actual mountain shape to start with. The tradeoff is you can run into that same mountain again, turned around and a different size.</p>
+  <p>Before I use a mountain I run water down it three times. It follows the slope, and the more ground drains through one spot, the deeper the water cuts there. Then I clean up the hollows I made doing the cutting.</p>
+  <figure>
+    <a href="assets/look-2-land.jpg"><img loading="lazy" src="assets/look-2-land.jpg" alt="Mountain slopes before and after gullies, above two views of a curved beach."></a>
+    <figcaption>You can see what the gullies did to the slopes up top. One correction to the label below them. That shore is a beach on a sea bay, not a lake.</figcaption>
+  </figure>
+  <p>Follow one of those gullies down and you’ll probably lose it partway. I fade them out between 340 and 20 meters above the foot of the mountain.</p>
+  <h2>Where does the valley go?</h2>
+  <p>For the longer valleys I give each point on the land map a next point downhill. The route planner has to give the valley floor at least 2 meters of drop per kilometer. Where two valleys join, there’s more land draining through the one coming out the other side. So it gets wider and deeper, up to 440 meters deep.</p>
+  <figure>
+    <a href="assets/look-8-valleys.jpg"><img loading="lazy" src="assets/look-8-valleys.jpg" alt="A broad grassy valley between hills, seen from above and from the valley floor."></a>
+    <figcaption>Despite the label, these valleys are dry. There are no rivers yet. You can see how broad the floor gets where the valleys join.</figcaption>
+  </figure>
+  <p>Across those three worlds, about 60% of the land drains into closed basins. Only about 40% drains to the sea. And that’s following the planned routes. I don’t have lakes or rivers yet.</p>
+  <p>The base land comes from noise, so I’ve got a whole lot of big bowls. If I can cut through the rim and stay within that 440 meters, the valley keeps going. Otherwise I end it there and record the basin and its lowest way out. I could get more of the land to drain to the sea if I let the planner dig deeper. I’d also get some fairly impressive trenches through the high ground.</p>
+  <p>Those basins give me places I could have lakes later. Which ones actually fill is a question for the water. I haven’t built that decision into the land.</p>
+  <h2>The teeth on the beach</h2>
+  <p>Look back at the bottom of that first picture. Way out there I’m drawing the ground with triangles up to about 256 meters wide. I was guessing where their corners went along a straight line. The beach came out with teeth.</p>
+  <p>One extra sample of the ground at each corner brought the median error at that bay down from 1.7 meters to 5 centimeters on the widest triangles. Same number of triangles. Building the distant pieces took up to about 10% longer in offline tests. You can still pick out little teeth right at the waterline on far beaches.</p>
+  <p>Up close the mountains and hills are still soft. I don’t have real rock or cliffs yet, the ground materials are placeholders until January, the valley floors are plain and the low land is very gentle. I get one height in any direction out from the center of the planet, so there goes any chance of an overhang or a cave with that alone.</p>
+  <p>And every time I change the gullies I have to rebuild the land. On my test laptop it’s 5 seconds before I’ve got the new land and 16 before I’ve got all the detail back. Such is the life of iteration, I guess.</p>
+  <h2>Walking up to a tree</h2>
+  <p>A tree has four 3D models, from the detailed one down to the simplest one. Beyond that I draw a flat picture. I used to trade one for the next in a single frame. You’d walk toward a tree and all of a sudden you were looking at a different tree.</p>
+  <figure>
+    <a href="assets/big26-walk.webp"><img loading="lazy" src="assets/big26-walk.webp" alt="A walk through grass past widely spaced trees."></a>
+    <figcaption>Watch the trees as I walk past them. Each shape gradually blends into the next. The trees here are pretty far apart.</figcaption>
+  </figure>
+  <p>The blends finish at 25, 60, 150 and 300 meters, scaled by the size of the tree. Over the last fifth of each distance I draw both shapes. A fixed pattern on the screen gives each pixel to one or the other. As I move, the new shape gets more of the pixels. Nothing’s transparent, so I don’t have to sort anything.</p>
+  <figure>
+    <a href="assets/look-7-trees.jpg"><img loading="lazy" src="assets/look-7-trees.jpg" alt="Trees in a meadow in sunshine, under clouds, in driving rain and at night."></a>
+    <figcaption>The trees in different light. With the sun low, the flat pictures in the distance used to be brighter than the models in front of them. I fixed that along with the blends.</figcaption>
+  </figure>
+  <p>So how do I tell how much that helped? I filmed the same walk with the old version and the new one. Same camera, 148 pictures, 2 meters apart. I cut each picture into spots of 32 × 32 pixels and compared how much each spot changed from one picture to the next.</p>
+  <p>In 13 spots the old version changed much more than the new one, and nowhere was it the other way round. Walking changes the picture everywhere, so that doesn’t prove there isn’t a jump left. What I can say is that in the same walk, the sudden changes of the old version are gone or much weaker.</p>
+  <p>You can catch single dots between leaves and along thin trunks while a nearby tree changes. Where one model has a leaf and the other doesn’t, the pattern can let the background through. I can see it in a still and hardly at all in motion. I haven’t filmed a dense forest from the air with the blends yet.</p>
+  <p>Drawing a tree twice sounds expensive. But I’m switching to pictures at 300 meters now instead of 600, and that saves more than the blends cost. At the forest edge on my laptop, scatter, which covers trees, stones and plants, went from 3.42 to 3.64 ms down to 3.22 to 3.43 ms. I got about 0.2 ms back.</p>
+  <h2>What was the forest waiting for?</h2>
+  <p>After a jump I’d get nearly the whole forest at once, right at the end. Every time a tree asked “Where’s the ground under me?” that question went into the job queue behind all the distant land.</p>
+  <p>I tried three jumps into the same forest on my laptop for each change. Originally it took 16.4 to 17.1 seconds for 95% of the trees to be standing. Moving those ground questions ahead of the distant land got it down to 7.1 to 7.8 seconds. Giving trees priority over stones and small plants at the same distance got it down to 6.0 to 6.7 seconds.</p>
+  <p>Changing the order of the work shortened that wait. The forest tiles had nothing to do with it.</p>
+  <h2>What happens if I fly?</h2>
+  <p>The 7 km forest tiles are not in the development branch. Forests don’t stay visible in fast flight yet. At 450 meters up, flying at 200 m/s, only about 22% of the trees that belonged there were standing. I want at least 95%.</p>
+  <p>I’ve divided the planet into tiles. Worker threads fill them out to 7 km, starting with the ones nearby and in view. A tile can ask the land’s formula where a tree stands without waiting for the detailed ground mesh to show up. Each tree takes 12 bytes.</p>
+  <p>After a jump I had all 135 tiles in reach of the current forest worked out. That’s 108,520 trees. The visible tiles took 2.7 to 3.6 seconds. And here’s the slightly aggravating distinction between having 108,520 trees ready and seeing them.</p>
+  <p>In every build I’ve tested, the engine works out the tiles and never draws them. I’ve written the drawing code. It’s never run in the engine.</p>
+  <p>What should happen is that each tile shows up as soon as it’s ready. The graphics card picks out the visible trees and draws flat pictures of them. Within 500 meters the full trees should gradually take over. The tiles cost up to 48 MB on the graphics card, and there’s a catch to knowing the final ground height so early. A tree can float or sink for a few seconds while the ground I’m looking at is still coarse.</p>
+  <h2>How does it work?</h2>
+  <p>If you want to try any of this yourself, the math is public. A height map stores one height per point. Look up 2D transforms to rotate, mirror and scale a stamp, then interpolation to blend heights. Give one stamp less weight and the other more as you cross from one to the next.</p>
+  <p>For gullies, look up hydraulic erosion simulation and flow accumulation. Follow the steepest slope downhill. The more water passes through a spot and the steeper the slope, the more it can cut away.</p>
+  <p>For drainage, try routing each point to its lowest downhill neighbor. Add up the area feeding each point as you go downstream. Where routes meet, you inherit the area from both, which gives you a way to size the valley.</p>
+  <p>For trees, look up LOD dithering or screen-door crossfades. Give each pixel a fixed threshold and move the blend past it. That tells you exactly when that pixel changes hands.</p>
+  <h2>What’s next</h2>
+  <p>I want to work on landscape regions next, starting with high plateaus, then canyons and mesas. That’s still a plan. Running the gullies all the way down to the foot, putting fans of rubble at the bottom and sharpening up the rock are ideas for after that.</p>
+  <p>I do have to figure out how to put a pile of rubble at the end of a gully without damming up the valley I just went to all that trouble to cut.</p>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More posts">
+    <a rel="prev" href="devlog-03.html">← Devlog 03</a>
+    <a href="index.html">Showcase</a>
+    <a rel="next" href="devlog-05.html">Devlog 05 →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

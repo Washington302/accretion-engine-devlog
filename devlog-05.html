@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog 05: Sky, Weather, Snow, Smoke, and Early Fire VFX</title>
+  <meta name="description" content="Why my meadow gets so dark at sunset, how lightning lights up the fog and what I’m still working out on the fireball.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html" aria-current="page">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>Devlog 05:</span> Sky, Weather, Snow, Smoke, and Early Fire VFX</h1>
+  <p>How do I get bright orange campfire smoke at sunset when the clouds are blocking the sun? And how come I can get that much light on the smoke when I can hardly get any on the grass?</p>
+  <p>I can tell you exactly why the smoke was orange. I’m still working out how much of what’s happening to the grass is my fault.</p>
+  <p>The new daylight, storm fog and lightning, night sky, snow and campfire smoke are in the development branch as of December 28, 2026. The new fire spell at the end of this post is still early work.</p>
+  <h2>How much light gets through a cloud?</h2>
+  <p>The clouds have volume. The graphics card steps through them along the line you’re looking down. I do that for a quarter of the pixels each frame and fill in the rest from earlier frames.</p>
+  <p>Now, I’ve got a whole sky up there. How much light does it actually put on the grass? I add up the light from the engine’s own sky and keep it in a little table. If I know how high the sun is and how high that patch of grass is, I can look up the skylight there. The land reads from the same table, and sunlit ground throws some light back up.</p>
+  <figure>
+    <a href="assets/look-4-light.jpg"><img loading="lazy" src="assets/look-4-light.jpg" alt="Cloud shadows from above and three views of daylight across grass."></a>
+    <figcaption>Look at the grass under the cloud cover. I lose direct sunlight there, but the clouds give some of it back as soft light from all around.</figcaption>
+  </figure>
+  <p>I make two maps every frame. One tells me how much sun gets through the clouds and the other tells me how thick they are overhead. Those maps and the table are cheap to read. They also have absolutely no idea what a roof is. A cave or an overhang would get skylight where it shouldn’t. And the shade under a single little cloud ought to be a bit bluer.</p>
+  <h2>Why is the meadow still so dark?</h2>
+  <p>With the sun 3 degrees above the horizon, level ground gets about a twentieth of the direct light it would get with the sun straight overhead. That’s before the air takes its share. The sun’s just grazing the ground. That part’s real.</p>
+  <p>Then there’s the part I did to myself. I wanted to keep the dusk I’d picked out, so I fade the new skylight in slowly after sunrise and back out before sunset. At 3 degrees I’m only using a quarter of it. The rest comes from an older, weaker fixed light. Going by the calculation, the actual sky would give me about half as much light again at dusk.</p>
+  <p>And if I put grass there, only about 12% of that low sun gets in between the blades. So the meadow comes out darker than the bare ground.</p>
+  <p>I can see all three things in the code. I haven’t measured their contributions separately, so I can’t tell you exactly what’s making it too dark yet. Brightening the picture while the sun’s low has helped, and the low sun hitting the sides of clouds now lights the land too. I think I’ll try letting the real skylight count all the way to sunset next. Just that one change, so I can tell what it did.</p>
+  <h2>Lightning in the fog</h2>
+  <p>In the middle of a heavy rain I can see about 2 km near the ground now. Look up and the fog thins out. Snow doesn’t bring any fog.</p>
+  <p>I’m already stepping through the clouds, so I let the cloud shader take up to ten steps per pixel through the air underneath them too. Each step adds rain and fog lit by whatever light gets to that spot. That saves me a separate fog layer or a 3D grid.</p>
+  <figure>
+    <a href="assets/look-3-storm.jpg"><img loading="lazy" src="assets/look-3-storm.jpg" alt="Slanting rain and fog over dark ground with a bright lightning bolt in the lower left view."></a>
+    <figcaption>The lightning lights up the clouds, the ground and the fog. Look at how much brighter the fog gets on the side where the bolt hits.</figcaption>
+  </figure>
+  <p>I divide the world into 5 km cells. Every 2.5 seconds each cell in a storm has a small chance of a strike. The world seed gives me the place, the time and the shape of the bolt. Go back to that same moment and you get the same strike. Thunder can follow it at the speed of sound.</p>
+  <p>A flash is three short strokes. I’m deliberately stopping there because more flashes inside a second can hurt people who are sensitive to flashing light. Far enough away, all you see is the glow.</p>
+  <p>Fog thickness follows how hard it’s raining at the camera. So a storm way off in the distance looks the same as it did before. Near a tornado I open the fog up to about 10 km of visibility. Otherwise I’ve gone to the trouble of putting a tornado there and you can’t see it.</p>
+  <p>I couldn’t measure any extra cost for the fog. Testing just the cloud shader on my laptop in heavy rain, I got 3.07 ms without fog and 2.86 ms with it. The search stops sooner in the fog. I haven’t timed lightning in it.</p>
+  <p>I only show one flash at a time, whichever looks brightest from the camera. Its light on the ground casts no shadows. And I draw fire and magic after the fog, so you can see them shining through from way too far away.</p>
+  <h2>Watching the stars come up</h2>
+  <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Day turning to night over a grassy plain" poster="assets/planets-day_into_night_01.png" src="assets/planets-day_into_night.mp4"></video>
+    <figcaption>Here’s the trip from daylight into night over the grass. Keep an eye on the ground as the sun gets low.</figcaption>
+  </figure>
+  <p>I get 42,000 stars from the world seed. Half of them are in the galaxy band. If I make a star brighter, I keep the core just as small and give it more soft light around it. The only ones that twinkle are down near the horizon.</p>
+  <figure>
+    <a href="assets/look-6-night.jpg"><img loading="lazy" src="assets/look-6-night.jpg" alt="A bright band of stars among green, purple and red nebulae."></a>
+    <figcaption>The stars, the galaxy band and eight nebulae all come from the seed. I didn’t paint any of that sky.</figcaption>
+  </figure>
+  <p>I draw the galaxy band and the nebulae once into a 28 MB picture of the whole sky. After that the graphics card just reads it each frame. The nebulae are there because I like looking at them. You can’t use them as landmarks.</p>
+  <figure>
+    <a href="assets/big8-turning.webp"><img loading="lazy" src="assets/big8-turning.webp" alt="Stars moving across the night sky as seen from the turning planet."></a>
+    <figcaption>It looks as if the whole night sky’s turning. The sky stands still and the planet turns under it. That’s how I get the stars to rise and set.</figcaption>
+  </figure>
+  <p>Some of those rings look an awful lot like somebody drew a ring up there. I’ve worked out a fix for that, but I haven’t built it yet. The nebulae don’t light the ground either. And the clouds still let all the starlight and moonlight reach the land, so down on the ground a stormy night is just as bright as a clear one.</p>
+  <h2>Turn around and the snow goes flat</h2>
+  <figure>
+    <a href="assets/look-5-snow.jpg"><img loading="lazy" src="assets/look-5-snow.jpg" alt="Snowy slopes with pronounced blue shading toward the sun and a flatter white surface facing away."></a>
+    <figcaption>Looking toward the sun I can pick out the little bumps in the snow. Put the sun behind the camera and the same surface looks a whole lot flatter.</figcaption>
+  </figure>
+  <p>The snow has depth. I don’t give it a mesh of its own. The shader takes the height, climate and date, works out how much snow should be there and lifts the ground I draw by that much, up to a meter. Then I lay snow over the ground material.</p>
+  <p>I put random bumps on it in five sizes, from about 57 meters long down to 1.4 centimeters. Each size fades out before it gets smaller than a pixel. There’s a little light coming through the grains, blue down in the hollows, a sheen from the clear sky when you look across the surface at a flat angle and glints out to 20 meters.</p>
+  <p>So where’d all that detail go when I turned around? With the sun behind me, the slopes facing me also face the sun. They get almost the same light and the shady sides face away. Real snow does that too. My bumps only change the shading, so they can’t cast shadows on each other. And the light coming through the grains is strongest when I’m looking toward the sun.</p>
+  <p>Then I squeeze what’s left of the difference through the tone curve. Take 20% of the light away from a much darker surface and you get about 16 steps of difference out of 255. On bright snow you get about 7. At a daytime exposure of 1.4 you’re down to 5. Again, that’s from reading the code. I haven’t measured each cause on its own.</p>
+  <p>I set exposure from the light on level ground and the clouds at the camera. I don’t meter the picture itself. I’d end up turning the snow gray and making a storm look friendly.</p>
+  <p>Snow adds 1.62 ms to the ground pass on my laptop, down from 2.06 ms. At low sun the little bumps still look a bit printed on, and the snow at my feet stays warm in color. The light itself has more than twice as much red as blue in it.</p>
+  <p>And I’m still walking on the ground underneath all that snow. Footprints and drifts shaped by the wind are plans for later.</p>
+  <h2>Why the campfire smoke was orange</h2>
+  <p>A puff of smoke asks how much light it gets right where it is. I use almost the same rules as I do for the land, including the sun, clouds, sky, light bouncing off the ground, moon and stars. Which begs the question, where’s the top of a puff of smoke? I light it the way I’d light a slope.</p>
+  <figure>
+    <a href="assets/look-10-smoke.jpg"><img loading="lazy" src="assets/look-10-smoke.jpg" alt="A plume over grass, pale at noon, orange at sunset and dark in rain and at night."></a>
+    <figcaption>Campfire smoke at noon, at a clear sunset, in a storm and at night. It goes from light gray to orange to dark gray and finally quite dark.</figcaption>
+  </figure>
+  <p>At a clear sunset the smoke’s sitting fully in that low sun, so orange makes sense. My problem was that I was fading the cloud shadows out as the sun went down. Even with the sky completely closed over, two thirds of the sunlight was getting through to the smoke. Now the cloud blocks direct sun on the smoke until the sun’s down.</p>
+  <p>At night I give it less than half the starlight the land gets. I tried giving it all of it and the smoke glowed against the sky. I work out the light at the corners of each puff to save doing it at every pixel. The smoke doesn’t cast a shadow on itself or on the ground.</p>
+  <h2>Early fire spell VFX</h2>
+  <p><strong>Rounds 2 through 5 of the fire spell are not in the development branch.</strong> The old fire is still the default. I haven’t picked the new fire yet, and I’ve paused the work.</p>
+  <p>I’m working on one spell, the fireball, from the time the fire gathers in your hand to the last ember. You shoot it, it trails flame, it hits and you get that rolling fire turning into smoke with low flames and embers left on the ground.</p>
+  <figure>
+    <a href="assets/b39-fire-v4-vs-v5.jpg"><img loading="lazy" src="assets/b39-fire-v4-vs-v5.jpg" alt="Day and night comparisons of the fireball impact and expanding flames half a second later in rounds 4 and 5."></a>
+    <figcaption>Rounds 4 and 5 by day and at night, at the hit and half a second later. This is early work and isn’t in the development branch. The old fire is still the default.</figcaption>
+  </figure>
+  <p>What I like about building it this way is that none of the particle features know anything about magic. I could use them for a campfire or a burning house. There’s no fluid simulation and no picture file. A few hundred flat particles move on the GPU and the pixel shader works out their shapes from moving noise.</p>
+  <p>The hit starts with a flash about 0.05 seconds long, sparks and 60 tongues of flame shooting out. Each tongue starts wide at the root and comes to a thin tip. I bend it with noise, tear it up with coarse noise and run finer noise twice as fast to eat holes in the edges.</p>
+  <p>For the rolling fire I’ve got 52 round puffs. I bend the noise with a second noise to get them to curl. Watch the dark veins the fine noise draws while a puff’s hot. As it cools, I flip that around. The outside turns to soot and the fire shines through those same lines like cracks.</p>
+  <p>Each pixel has a heat value that tells me where to pick its color along a gradient from white-yellow through orange and dark red to soot. I count the thin edges as cooler. That gets me the bright middle and the red rim out of the same gradient.</p>
+  <figure>
+    <a href="assets/big40-fire.webp"><img loading="lazy" src="assets/big40-fire.webp" alt="Animated daytime and nighttime fireball impacts with curling flames, smoke and drifting sparks."></a>
+    <figcaption>The early fireball in motion by day and at night. This fire is not in the development branch. I haven’t picked a version yet and the work is paused.</figcaption>
+  </figure>
+  <p>The smoke uses those same torn puffs with the glow turned off. I lighten the thin parts because a thin dark film over a blue sky comes out violet. And the fire itself has to cover what’s behind it as well as glow. If I just add light, it washes out against a bright sky. This way I can have smoke roll in front of the fire and hide it. The embers rise, drift around in the turbulence and wind and fade within about 4 seconds.</p>
+  <p>One particularly aggravating bug gave me perfectly straight cuts through round clouds. Two neighboring noise cells would work out the position of the corner they shared, round it slightly differently and pass that tiny difference into a hash. Out came two wildly different values for the same corner. Doing that step in whole numbers fixed it.</p>
+  <h2>I still like part of round 4 better</h2>
+  <p>The thinner tongues in round 5 look more like fire to me. Go back up and compare the two right at the hit, though. I lost some of the body of that blast.</p>
+  <p>The flames stretch with their speed, and a bigger blast sends them out faster. Which is how I ended up with snakes. I cut that stretch by more than half in round 5 and got them to curl. Every now and then one still gets way longer than the rest.</p>
+  <p>Daytime smoke’s a tradeoff too. A lot of thin puffs look soft, but enough sky comes through to turn them a little blue. Fewer, denser puffs look solid and cost less. You also start seeing their outlines sooner.</p>
+  <p>With the blast filling a good part of the picture on my development laptop, I measured it after 8, 18 and 30 steps of 1/60 of a second each. The median times were 2.28, 2.96 and 2.80 ms in that order. I’m aiming for 2.5 ms, so the last two are over. My first suspect is all those see-through layers drawn on top of each other.</p>
+  <p>I want a fuller, hotter middle to the hit, darker and denser smoke in daylight and a limit on how long a tongue of flame can get. And I’ve got to bring the cost down. The fire doesn’t light up the grass or anybody standing next to it yet. No scorched ground or hot air either.</p>
+  <h2>How does it work?</h2>
+  <p>If you want to try this yourself, here’s the public math I’d look up. For clouds, start with ray marching through a density field. Step along a line and add up how much cloud you pass through. Beer–Lambert extinction tells you how much light makes it out the other side. It falls off exponentially with the density accumulated along that path.</p>
+  <p>For fire, try value noise or gradient noise such as Perlin noise. Add copies at different scales and you’ve got a fractal sum that can give you both big tears and ragged little edges. Now use a second noise to move the spot where you sample the first. That’s domain warping. It’s a fun one to try if you want smoke to curl.</p>
+  <p>For snow, take the slope of the bumps and work out the surface normal, the direction pointing straight out of the surface. That tells you which way each little patch faces the light. Then look up tone mapping and see how close together two bright values end up on the tone curve.</p>
+  <h2>Where I’m leaving the fire</h2>
+  <p>I’m planning to stick with noise for nearly all the fire. If I still can’t sell a big explosion that way, I’ll try a short sequence of saved pictures just for those. I’m leaving live fluid simulation out of it.</p>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More posts">
+    <a rel="prev" href="devlog-04.html">← Devlog 04</a>
+    <a href="index.html">Showcase</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

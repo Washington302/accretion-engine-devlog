@@ -15,6 +15,8 @@
     <a href="devlog-01.html">Devlog 01</a>
     <a href="devlog-02.html">Devlog 02</a>
     <a href="devlog-03.html" aria-current="page">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
   </nav>
 </header>
 <main>
@@ -72,6 +74,18 @@
   <p>I only get one water height per square. So there goes my curling wave. No splashes either. I cap the speed at 1.4 times the speed of the water’s own waves, with an upper limit of 8 m/s. That keeps steep streams smooth. Real rapids are a lot wilder. Beyond 512 meters from the viewpoint the water waits.</p>
   <p>What you see is plain opaque color. Teal where it’s shallow, blue where it’s deep, whiter where it’s moving fast. No reflections, waves or real foam. You can’t swim in it yet, things don’t float in it and I’m still pouring it with a command.</p>
   <p>Water doesn’t dig itself a bed either. Put a spring on a smooth slope and you get a wide, thin sheet of water.</p>
+  <h2>How does it work?</h2>
+  <p>If you want to build something like this yourself, here’s what I’d look up. This is all public math, and once you wire it together it does a fair amount of the heavy lifting for you.</p>
+  <p>For the ocean, start with Tessendorf’s wave synthesis. Say I want to know how much energy goes into waves of a particular length going in a particular direction. An ocean spectrum such as JONSWAP, along with directional spreading, gives me that distribution across wavevectors <i>k</i>. Then I need to know how fast to advance the phase of each wave. In deep water that’s the dispersion relation</p>
+  <div class="equation"><i>ω</i>(<i>k</i>) = √(<i>g</i> |<i>k</i>|)</div>
+  <p><i>ω</i> is angular frequency, <i>g</i> is the acceleration due to gravity and |<i>k</i>| is the length of the wavevector. Shorter waves have a longer wavevector. Once the phases have moved along, a 2D inverse fast Fourier transform (FFT) takes you from the spectra back to heights and sideways displacements across the water.</p>
+  <p>Now take a little patch of that water and move each point from (<i>x</i>, <i>z</i>) to (<i>x</i> + <i>D</i><sub>x</sub>, <i>z</i> + <i>D</i><sub>z</sub>). How much room does the patch have left when you look straight down? That’s what the Jacobian determinant tells you.</p>
+  <div class="equation"><i>J</i> = (1 + <span class="frac"><span>∂<i>D</i><sub>x</sub></span><span>∂<i>x</i></span></span>)(1 + <span class="frac"><span>∂<i>D</i><sub>z</sub></span><span>∂<i>z</i></span></span>) − <wbr>(<span class="frac"><span>∂<i>D</i><sub>x</sub></span><span>∂<i>z</i></span></span>)(<span class="frac"><span>∂<i>D</i><sub>z</sub></span><span>∂<i>x</i></span></span>)</div>
+  <p>As the waves squeeze that patch together, <i>J</i> drops. It goes through zero as the surface folds over. So you can put fresh foam wherever <i>J</i> falls below a threshold.</p>
+  <p>At the beach I’d look up Gerstner waves for the trochoidal profile, and shoaling for what happens as the water gets shallower. Put the water depth <i>d</i> into the dispersion relation and you get</p>
+  <div class="equation"><i>ω</i>² = <i>g</i> |<i>k</i>| tanh(|<i>k</i>| <i>d</i>)</div>
+  <p>As the depth drops, the waves slow down and bunch up. They get steeper until the crest can pitch forward into that curl.</p>
+  <p>For the poured water, look up shallow-water flow and heightfield flux. Flux is how much water crosses an edge per unit of time. Each cell tracks depth. Add that to the terrain height and you have the surface level that drives flow toward lower neighbors. Whatever volume you take out of one cell goes into the next. Conserve volume that way and you get the whole business of filling a basin and spilling over its lowest rim for free.</p>
   <h2>What’s planned</h2>
   <p>I want to give ponds and streams the look of the sea. Digging, dams that break, rivers, large lakes and springs players can make are all still plans. I’d also like to keep track of a flood with numbers so it can keep going when nobody’s anywhere near it.</p>
   <p>For now I’m pretty happy watching that second hollow fill up.</p>
@@ -80,6 +94,7 @@
   <nav class="posts" aria-label="More posts">
     <a rel="prev" href="devlog-02.html">← Devlog 02</a>
     <a href="index.html">Showcase</a>
+    <a rel="next" href="devlog-04.html">Devlog 04 →</a>
   </nav>
 </article>
 </main>
