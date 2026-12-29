@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fire &amp; Spell VFX — Accretion Engine Systems</title>
-  <meta name="description" content="What the early fire spell in Accretion Engine does, why it works that way, the general process for building fire from particles and noise, and the public research behind it.">
+  <title>Fire &amp; Smoke — Accretion Engine Systems</title>
+  <meta name="description" content="What the early fire effect in Accretion Engine does, why it works that way, the general process for building fire from particles and noise, and the public research behind it.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,26 +23,26 @@
 <main>
 <article>
   <div class="byline">Kaleb Washington</div>
-  <h1><span>System:</span> Fire &amp; Spell VFX</h1>
-<p>Fire is one of those things everybody knows the look of, which makes it hard to fake. This page is about the early fire spell, and about how fire like this gets built from particles and noise.</p>
+  <h1><span>System:</span> Fire &amp; Smoke</h1>
+<p>Fire is one of those things everybody knows the look of, which makes it hard to fake. This page is about the early fire effect, and about how fire like this gets built from particles and noise.</p>
   <p>The new fire is still early work. It isn’t in the development branch. The old fire is still the default, I haven’t picked the new fire yet, and the work is paused.</p>
   <h2>What it does</h2>
-  <p>The spell is a fireball, from the hand to the last ember: fire gathering in the hand, a shot with a flame tail, the hit, rolling fire that turns to smoke, and low flames and embers on the ground. The parts are general particle effects. Nothing in them knows about magic, so a campfire or a burning house could use them.</p>
+  <p>The effect runs from the first flames to the last ember: the fire gathering, a streak with a flame tail, the burst, rolling fire that turns to smoke, and low flames and embers on the ground. The flames are shaped with noise and colored by heat, and smoke and embers finish it off. The parts are general particle effects, so a campfire or a burning house could use them.</p>
   <figure>
-    <a href="assets/b39-fire-v4-vs-v5.jpg"><img loading="lazy" src="assets/b39-fire-v4-vs-v5.jpg" alt="Two versions of the early fire spell side by side."></a>
-    <figcaption>Two rounds of the early fire spell, side by side. This is early work and isn’t in the development branch.</figcaption>
+    <a href="assets/b39-fire-v4-vs-v5.jpg"><img loading="lazy" src="assets/b39-fire-v4-vs-v5.jpg" alt="Two versions of the early fire effect side by side."></a>
+    <figcaption>Two rounds of the early fire effect, side by side. This is early work and isn’t in the development branch.</figcaption>
   </figure>
   <figure>
-    <img loading="lazy" src="assets/big40-fire.webp" alt="The early fire spell in motion.">
-    <figcaption>The early fire spell in motion.</figcaption>
+    <img loading="lazy" src="assets/big40-fire.webp" alt="The early fire effect in motion.">
+    <figcaption>The early fire effect in motion.</figcaption>
   </figure>
   <h2>Why it works this way</h2>
-  <p>A full fluid simulation of fire looks great, but it’s expensive, and a spell has to be cheap enough to happen in the middle of everything else. So this fire doesn’t use a fluid simulation or a picture file. It’s a few hundred flat particles, and the shape of each one is worked out from moving noise. Noise is good at this because fire is torn and ragged at every size, and noise can be layered to give you big tears and small ragged edges.</p>
+  <p>A full fluid simulation of fire looks great, but it’s expensive, and a fire effect has to be cheap enough to happen in the middle of everything else. So this fire doesn’t use a fluid simulation or a picture file. It’s a few hundred flat particles, and the shape of each one is worked out from moving noise. Noise is good at this because fire is torn and ragged at every size, and noise can be layered to give you big tears and small ragged edges.</p>
   <p>Fire also has to glow and hide things at the same time. If fire is drawn only as added light, it washes out against a bright sky, and smoke can’t pass in front of it. Fire that glows and covers at once lets smoke pass in front.</p>
   <h2>How fire like this gets built</h2>
   <ol>
     <li><strong>Start with particles.</strong> A particle system is a bunch of small pieces, each with a position, a speed, a size and a lifetime. Spawn them, move them, and remove them when they die. Draw each one as a flat card facing the camera.</li>
-    <li><strong>Break the spell into stages.</strong> Think about the moments: the fire gathering, the shot and its tail, the hit, the rolling fire, the smoke, and the embers left on the ground. Each stage can spawn its own kind of particle.</li>
+    <li><strong>Break the effect into stages.</strong> Think about the moments: the fire gathering, the streak and its tail, the hit, the rolling fire, the smoke, and the embers left on the ground. Each stage can spawn its own kind of particle.</li>
     <li><strong>Make noise.</strong> Value noise or gradient noise, like Perlin noise, gives you smooth random values. Add copies at different scales, which is fractal noise, and you get detail at many sizes.</li>
     <li><strong>Shape each particle with noise.</strong> Instead of drawing a plain blob, use noise to decide which parts of the particle are there. Coarse noise tears the shape, and finer noise moving faster eats holes into its edges.</li>
     <li><strong>Bend it.</strong> Move the spot where you sample the noise using a second noise. That’s domain warping, and it’s a good way to make flames and smoke curl.</li>
@@ -53,11 +53,11 @@
     <li><strong>Finish with embers.</strong> Small sparks that rise, drift in turbulence and wind, and fade out.</li>
   </ol>
   <h2>Where it stands</h2>
-  <p>Again, the new fire spell rounds aren’t in the development branch, and the work is paused. The hit needs a fuller, hotter core, daytime smoke has to be darker and denser, the tongues need a limit on their length, and the cost has to come down. The fire doesn’t light up the grass or people around it yet, and there’s no scorched ground or hot air.</p>
+  <p>Again, the new fire effect rounds aren’t in the development branch, and the work is paused. The hit needs a fuller, hotter core, daytime smoke has to be darker and denser, the tongues need a limit on their length, and the cost has to come down. The fire doesn’t light up the grass or people around it yet, and there’s no scorched ground or hot air.</p>
   <p>The plan is to use noise for nearly all the fire. If large explosions still don’t convince, I’d try a short series of saved pictures just for those. No live fluid simulation.</p>
   <h2>Where I talk about this in the dev logs</h2>
   <ul class="related">
-    <li><a href="devlog-05.html">Devlog 05: the early fire spell, and the noise math behind it</a></li>
+    <li><a href="devlog-05.html">Devlog 05: the early fire effect, and the noise math behind it</a></li>
   </ul>
   <h2>Credits &amp; research</h2>
   <p>These are the papers, talks, blog posts and videos behind this system, and I want to give them proper credit. They’re also here so you can go read the same things, figure out how they work, and build your own version.</p>
@@ -70,8 +70,8 @@
     <li><a href="https://simonschreibt.de/gat/four-vertex-volume/">Simon Trümpler, “The Four Vertex Volume”</a>. Why crossed planes are hard to make read as one volume.</li>
     <li><a href="https://jangafx.com/insights/diablo-3-vfx-experiments">JangaFX, “Diablo 3 VFX Experiments”</a>. Layers of noise multiplied together.</li>
     <li><a href="https://80.lv/articles/creating-a-campfire-vfx-in-ue4">80.lv, “Creating a Campfire VFX in UE4”</a>. Building a campfire effect.</li>
-    <li><a href="https://80.lv/articles/breakdown-magic-fire-effect-in-unity">80.lv, “Breakdown: Magic Fire Effect in Unity”</a>. A Hades-inspired magic fire.</li>
-    <li><a href="https://cgworld.jp/article/202206-cgw286-eldenring03.html">CGWORLD, Elden Ring effects making-of (Japanese)</a>. A look at the magic, skill and blood effects in Elden Ring.</li>
+    <li><a href="https://80.lv/articles/breakdown-magic-fire-effect-in-unity">80.lv, “Breakdown: Magic Fire Effect in Unity”</a>. A Hades-inspired stylized fire.</li>
+    <li><a href="https://cgworld.jp/article/202206-cgw286-eldenring03.html">CGWORLD, Elden Ring effects making-of (Japanese)</a>. A look at the visual effects in Elden Ring.</li>
     <li><a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-6-fire-vulcan-demo">GPU Gems, Chapter 6: Fire in the “Vulcan” Demo</a>. Fire with volume.</li>
     <li><a href="https://developer.nvidia.com/gpugems/GPUGems/gpugems_ch38.html">GPU Gems, Chapter 38: Fast Fluid Dynamics Simulation on the GPU</a>. Simulating smoke and fluids on the graphics card.</li>
     <li><a href="https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch23.html">GPU Gems 3, Chapter 23: High-Speed, Off-Screen Particles</a>. Drawing lots of particles cheaply.</li>
