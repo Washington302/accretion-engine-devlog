@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather — Accretion Engine Systems</title>
+  <meta name="description" content="What weather in Accretion Engine does, including storms, fog, lightning and snow, why it works that way, the general process for building it, and the public research behind it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html" aria-current="page">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>System:</span> Weather</h1>
+<p>Weather is what makes a planet feel alive. A clear day is nice, but a storm rolling in, with rain, fog and lightning, is what makes you feel like you’re actually there.</p>
+  <h2>What it does</h2>
+  <p>Heavy rain brings fog. In the middle of a storm you can see a couple of kilometers near the ground, and the fog thins as you look up. Snow doesn’t bring any fog. Lightning lights up the fog, the clouds and the ground, and the fog glows brighter on the side where the bolt struck.</p>
+  <p>Snow has depth. It lies on the ground and raises the surface, with small bumps of different sizes. It looks flatter with the sun behind me, because the slopes I see lean toward me and toward the sun, and their shaded sides face away. Real snow does this too.</p>
+  <figure>
+    <a href="assets/look-3-storm.jpg"><img loading="lazy" src="assets/look-3-storm.jpg" alt="Slanting rain and fog over dark ground with a bright lightning bolt in the lower left view."></a>
+    <figcaption>Heavy rain brings fog, and lightning lights up the fog, the clouds and the ground.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/look-5-snow.jpg"><img loading="lazy" src="assets/look-5-snow.jpg" alt="Snowy slopes with pronounced blue shading toward the sun and a flatter white surface facing away."></a>
+    <figcaption>Snow looks flatter with the sun behind me. Most of the shaded sides of those little bumps face away from me.</figcaption>
+  </figure>
+  <h2>Why it works this way</h2>
+  <p>Fog and rain are things you look through, so they belong with the air between you and whatever you’re looking at. If the clouds are already drawn by stepping through the air, the air below them can be handled the same way, and the fog doesn’t need a separate layer of its own.</p>
+  <p>Lightning has to line up with its thunder, and it has to look the same if you see the same moment again. So it helps if a strike is decided by the world and the time, not by a random roll that comes out differently every run.</p>
+  <p>Snow is a depth, not a switch that turns the ground white. Treating it as depth means it can sit on the ground and change its shape.</p>
+  <h2>How weather like this gets built</h2>
+  <ol>
+    <li><strong>Decide where the weather is.</strong> Give the world weather that varies from place to place and over time: where it’s raining, how hard, and where it’s snowing.</li>
+    <li><strong>Draw rain and fog as part of the air.</strong> For each pixel, step through the air along the line of sight. At each step, add the rain and fog there, lit by whatever light reaches that spot. How thick the fog is can depend on how hard it’s raining.</li>
+    <li><strong>Fade things with distance.</strong> Fog hides things more the farther away they are. Visibility in fog is about how much light makes it through, which falls off with distance, the same idea as Beer–Lambert extinction.</li>
+    <li><strong>Thin the fog upward.</strong> Let the fog get thinner higher up, so looking up out of it feels different from looking along the ground.</li>
+    <li><strong>Make lightning from the world.</strong> Divide the world into regions, and give each region in a storm a chance of a strike at each moment, based on the seed and the time. Build the bolt’s shape the same way.</li>
+    <li><strong>Light the world with the flash.</strong> A strike lights the fog around it, the clouds and the ground. Keep flashes short and limited, because lots of flashes in a short time can be a problem for people sensitive to light.</li>
+    <li><strong>Delay the thunder.</strong> Sound travels much slower than light, so play the thunder after the flash, based on how far away the strike is.</li>
+    <li><strong>Lay down snow.</strong> Work out how much snow lies at each spot from things like height, climate and time of year. Raise the drawn ground by that depth, and lay the snow over the ground material.</li>
+    <li><strong>Give snow its surface.</strong> Add bumps at several sizes, and fade out each size before it gets smaller than a pixel. Light the bumps from their slopes. Snow also lets a little light pass through its grains, which is a kind of subsurface scattering, and it can pick up a sheen from the sky and small glints.</li>
+    <li><strong>Be careful with brightness.</strong> Snow is very bright, and tone mapping squeezes bright values together, which can flatten it. Set the picture’s brightness from the light in the world, not from the picture itself, or snow turns gray and a storm looks friendly.</li>
+  </ol>
+  <h2>Where it stands</h2>
+  <p>The storm fog, lightning and snow are in the development branch. The fog follows the rain where the camera is, so a storm seen from far away doesn’t show a separate fog bank under it. Fire and magic are drawn after the fog, so they shine through it from too far away. Only one flash shows at a time, and its light on the ground casts no shadows.</p>
+  <p>The small bumps in the snow still look a little printed at low sun, and snow near your feet stays warm at low sun. Walking still uses the ground under the snow. Footprints and drifts shaped by the wind are planned, not built.</p>
+  <p>Rain also leaves rings on the water now, which I’m covering on the <a href="system-water.html">Moving Water</a> page. That work is still in progress.</p>
+  <h2>Where I talk about this in the dev logs</h2>
+  <ul class="related">
+    <li><a href="devlog-05.html">Devlog 05: storm fog, lightning, snow and the “How does it work?” section</a></li>
+  </ul>
+  <h2>Further reading</h2>
+  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <ul class="reading">
+    <li><a href="https://en.wikipedia.org/wiki/Fog">Fog (Wikipedia)</a>. What fog is and how it forms.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Visibility">Visibility (Wikipedia)</a>. How far you can see through the air, and how fog and haze reduce it.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Beer%E2%80%93Lambert_law">Beer–Lambert law (Wikipedia)</a>. How light fades as it passes through fog or cloud.</li>
+    <li><a href="https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf">Andrew Schneider and Nathan Vos, “The Real-time Volumetric Cloudscapes of Horizon Zero Dawn” (PDF)</a>. Volumetric clouds drawn by stepping through them, which is the same idea used for fog in the air.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Lightning">Lightning (Wikipedia)</a>. How lightning works, including the separate strokes in a flash.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Thunder">Thunder (Wikipedia)</a>. The sound lightning makes, and why it arrives after the flash.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Speed_of_sound">Speed of sound (Wikipedia)</a>. How fast sound travels, which sets the delay between lightning and thunder.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Rain">Rain (Wikipedia)</a>. Background on rain.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Snow">Snow (Wikipedia)</a>. Snow and its properties.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Subsurface_scattering">Subsurface scattering (Wikipedia)</a>. Light that goes into a material, scatters inside and comes back out, which happens in snow.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Normal_mapping">Normal mapping (Wikipedia)</a>. Faking small bumps by changing the direction a surface faces the light, without changing its shape.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Tone_mapping">Tone mapping (Wikipedia)</a>. How bright values get squeezed to fit on a screen, which matters for snow.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Exposure_(photography)">Exposure (Wikipedia)</a>. How the brightness of a picture is set.</li>
+  </ul>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More systems">
+    <a rel="prev" href="system-sky.html">← Sky &amp; Lighting</a>
+    <a href="systems.html">All systems</a>
+    <a rel="next" href="system-fire.html">Fire &amp; Spell VFX →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

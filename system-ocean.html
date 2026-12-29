@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocean &amp; Waves — Accretion Engine Systems</title>
+  <meta name="description" content="What the ocean in Accretion Engine does, why it works that way, the general process for building an FFT ocean with breaking waves, and the public research behind it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html" aria-current="page">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>System:</span> Ocean &amp; Waves</h1>
+<p>The ocean is where a lot of this started for me. Before Accretion Engine I was working on a planet in Unreal, and the ocean math from that project came over with me. So the sea I’m polishing now is the same sea I was working on back then.</p>
+  <h2>What it does</h2>
+  <p>The sea has waves driven by the wind, from long swells down to the small chop on top. Out at sea they roll along, and at the beach they curl over and break. Where the waves squeeze the surface together, fresh foam shows up, and then it drifts and fades. Sunlight goes down through the actual waves and draws moving bright lines on the seabed. And the physics uses the same waves you see, so if I put something in the water, it floats on the wave that’s actually there.</p>
+  <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Wind-driven waves breaking toward the beach" poster="assets/waves-t7-windy-front_02.png" src="assets/waves-t7-windy-front.mp4"></video>
+    <figcaption>Waves breaking toward the beach. Watch the foam after the crest breaks. It keeps moving as it fades.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/look-1-sea.jpg"><img loading="lazy" src="assets/look-1-sea.jpg" alt="Three sunlit ocean views with the old light above two new color settings."></a>
+    <figcaption>The top view is the old sea. Below it, the sea shares the land’s skylight and cloud shade, and I can change the color of the water while the engine runs.</figcaption>
+  </figure>
+  <h2>Why it works this way</h2>
+  <p>The ocean is big, and you can see a lot of it at once. If I tried to simulate every bit of water out to the horizon as a fluid, I’d run out of computer pretty quickly. So the usual approach, and the one I follow, is to treat the sea as a sum of lots of simple waves. Each wave has a length, a direction, a height and a phase. Add enough of them together and you get something that looks like a real sea, with swells and chop and all the messiness in between.</p>
+  <p>The other reason is that a sum of waves is predictable. At any point and any moment I can work out how high the water is, which is exactly what I need if I want things to float on the water I’m looking at.</p>
+  <p>The newest change to the sea wasn’t the waves at all. It was the light. The sea had its own skylight that was much stronger than the one on land, so it could look brighter than the clouds above it. Now the land and the sea share one sky and one cloud shade, and the water reflects the clouds in the direction you’re looking.</p>
+  <h2>How an ocean like this gets built</h2>
+  <p>Here’s the general process, the way I’d explain it to somebody starting out.</p>
+  <ol>
+    <li><strong>Decide what the wind is doing.</strong> Wind speed and how far it has blown over open water decide how big the waves get and which wavelengths carry the most energy. Oceanographers wrote that down as wave spectra.</li>
+    <li><strong>Pick a spectrum.</strong> A spectrum tells you how much energy goes into waves of each length. Pierson–Moskowitz describes a fully developed sea. JONSWAP is a sharper version for seas that are still growing. TMA adjusts that for shallow water.</li>
+    <li><strong>Spread the energy by direction.</strong> Waves mostly travel with the wind, but not all of them. A spreading function decides how wide that fan of directions is.</li>
+    <li><strong>Fill a grid of wavevectors.</strong> Lay out a grid where each point stands for one wavevector <i>k</i>, which holds both the length and the direction of a wave. Give each point an amplitude from the spectrum and a random starting phase.</li>
+    <li><strong>Move time forward.</strong> Each wave’s phase advances at its own speed, set by the dispersion relation. In deep water that’s <div class="equation"><i>ω</i>(<i>k</i>) = √(<i>g</i> |<i>k</i>|)</div> where <i>ω</i> is the angular frequency and <i>g</i> is gravity. Shorter waves have a bigger |<i>k</i>| and move along differently from long ones, which is part of why a real sea never looks like a repeating pattern of identical bumps.</li>
+    <li><strong>Turn the spectrum into a surface.</strong> An inverse fast Fourier transform takes all those waves and gives you the height of the water at every point on the grid. That’s the FFT in “FFT ocean”. The same idea gives you sideways displacements, which pull the surface toward the crests and make them sharper and the troughs wider.</li>
+    <li><strong>Layer a few scales.</strong> One grid can only cover so many wavelengths before it repeats or loses detail. A common trick is to stack a few grids at different sizes, one for the big swells and smaller ones for the chop.</li>
+    <li><strong>Find the foam.</strong> Where the sideways displacement squeezes the surface together, the waves are getting steep. You can measure that squeeze with the Jacobian of the displacement. When it drops below a threshold, that’s a good place for whitecaps and foam. Then let the foam drift with the water and fade over time.</li>
+    <li><strong>Handle the beach.</strong> As water gets shallower, waves feel the bottom. Put the depth <i>d</i> into the dispersion relation and you get <div class="equation"><i>ω</i>² = <i>g</i> |<i>k</i>| tanh(|<i>k</i>| <i>d</i>)</div> The waves slow down and bunch up, and they get steeper until the crest can pitch forward. Gerstner waves, which trace the trochoidal shape of a wave, are a common way to get that curling profile near shore.</li>
+    <li><strong>Light it.</strong> Water reflects more the more you look along it, which is what the Fresnel equations describe. Looking down into it, the color comes from how light is absorbed and scattered in the water. And sunlight bent by the waves overhead focuses into the bright moving lines on the bottom, which are caustics.</li>
+    <li><strong>Share it with physics.</strong> If the physics asks the same wave function for the height, whatever floats rides the wave you see.</li>
+  </ol>
+  <h2>Where it stands</h2>
+  <p>The sea, the breaking waves and the new light are in the development branch. A few things are still rough. Repeating wave tiles are cheap, but if you pick out a pattern you can see it repeat. The mirrored clouds are a simple lookup, and I’ve set their brightness by eye. I haven’t compared the spray and foam at night yet. And the sideways movement of the water has a direction mistake that hardly shows out at sea, which I’ll fix when I get back into breaking waves.</p>
+  <p>Light shafts under the water, water color that changes by region, and ship lamps on the water are only plans for now. So is giving ponds and streams the look of the sea.</p>
+  <h2>Where I talk about this in the dev logs</h2>
+  <ul class="related">
+    <li><a href="devlog-02.html">Devlog 02: the ocean math that came over to Accretion Engine</a></li>
+    <li><a href="devlog-03.html">Devlog 03: fixing the light on the sea, and the “How does it work?” math</a></li>
+  </ul>
+  <h2>Further reading</h2>
+  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <ul class="reading">
+    <li><a href="https://jtessen.people.clemson.edu/reports/papers_files/coursenotes2004.pdf">Jerry Tessendorf, “Simulating Ocean Water” (course notes, PDF)</a>. The classic reference for building an ocean from a spectrum and an FFT, including choppy waves and the Jacobian for foam.</li>
+    <li><a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models">GPU Gems, Chapter 1: Effective Water Simulation from Physical Models</a>. A friendly walk through Gerstner waves and summing them up for real-time water.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Wind_wave">Wind wave (Wikipedia)</a>. Background on how wind builds waves, with the wave spectra, including JONSWAP, described further down the page.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Dispersion_(water_waves)">Dispersion (water waves) (Wikipedia)</a>. How wave speed depends on wavelength and depth, with the deep and shallow water cases.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Fast_Fourier_transform">Fast Fourier transform (Wikipedia)</a>. What an FFT is and why it’s fast enough to do every frame.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Trochoidal_wave">Trochoidal wave (Wikipedia)</a>. The Gerstner wave and its trochoidal shape, which is where the curling crests come from.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Wave_shoaling">Wave shoaling (Wikipedia)</a>. What happens to waves as the water gets shallower near the shore.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Breaking_wave">Breaking wave (Wikipedia)</a>. The different ways waves break, from spilling to plunging.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Whitecaps">Whitecaps (Wikipedia)</a>. The foam that forms when waves break out at sea.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Fresnel_equations">Fresnel equations (Wikipedia)</a>. How much light a surface reflects depending on the angle you look at it.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Sun_glitter">Sun glitter (Wikipedia)</a>. How sunlight reflects off a rough water surface into sparkles.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Caustic_(optics)">Caustic (optics) (Wikipedia)</a>. The bright lines light makes when it’s focused by a curved surface, like the waves overhead.</li>
+  </ul>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More systems">
+    <a rel="prev" href="systems.html">← All systems</a>
+    <a href="systems.html">All systems</a>
+    <a rel="next" href="system-water.html">Moving Water →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

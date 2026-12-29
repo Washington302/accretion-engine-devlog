@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fire &amp; Spell VFX — Accretion Engine Systems</title>
+  <meta name="description" content="What the early fire spell in Accretion Engine does, why it works that way, the general process for building fire from particles and noise, and the public research behind it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html" aria-current="page">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>System:</span> Fire &amp; Spell VFX</h1>
+<p>Fire is one of those things everybody knows the look of, which makes it hard to fake. This page is about the early fire spell, and about how fire like this gets built from particles and noise.</p>
+  <p>The new fire is still early work. It isn’t in the development branch. The old fire is still the default, I haven’t picked the new fire yet, and the work is paused.</p>
+  <h2>What it does</h2>
+  <p>The spell is a fireball, from the hand to the last ember: fire gathering in the hand, a shot with a flame tail, the hit, rolling fire that turns to smoke, and low flames and embers on the ground. The parts are general particle effects. Nothing in them knows about magic, so a campfire or a burning house could use them.</p>
+  <figure>
+    <a href="assets/b39-fire-v4-vs-v5.jpg"><img loading="lazy" src="assets/b39-fire-v4-vs-v5.jpg" alt="Two versions of the early fire spell side by side."></a>
+    <figcaption>Two rounds of the early fire spell, side by side. This is early work and isn’t in the development branch.</figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="assets/big40-fire.webp" alt="The early fire spell in motion.">
+    <figcaption>The early fire spell in motion.</figcaption>
+  </figure>
+  <h2>Why it works this way</h2>
+  <p>A full fluid simulation of fire looks great, but it’s expensive, and a spell has to be cheap enough to happen in the middle of everything else. So this fire doesn’t use a fluid simulation or a picture file. It’s a few hundred flat particles, and the shape of each one is worked out from moving noise. Noise is good at this because fire is torn and ragged at every size, and noise can be layered to give you big tears and small ragged edges.</p>
+  <p>Fire also has to glow and hide things at the same time. If fire is drawn only as added light, it washes out against a bright sky, and smoke can’t pass in front of it. Fire that glows and covers at once lets smoke pass in front.</p>
+  <h2>How fire like this gets built</h2>
+  <ol>
+    <li><strong>Start with particles.</strong> A particle system is a bunch of small pieces, each with a position, a speed, a size and a lifetime. Spawn them, move them, and remove them when they die. Draw each one as a flat card facing the camera.</li>
+    <li><strong>Break the spell into stages.</strong> Think about the moments: the fire gathering, the shot and its tail, the hit, the rolling fire, the smoke, and the embers left on the ground. Each stage can spawn its own kind of particle.</li>
+    <li><strong>Make noise.</strong> Value noise or gradient noise, like Perlin noise, gives you smooth random values. Add copies at different scales, which is fractal noise, and you get detail at many sizes.</li>
+    <li><strong>Shape each particle with noise.</strong> Instead of drawing a plain blob, use noise to decide which parts of the particle are there. Coarse noise tears the shape, and finer noise moving faster eats holes into its edges.</li>
+    <li><strong>Bend it.</strong> Move the spot where you sample the noise using a second noise. That’s domain warping, and it’s a good way to make flames and smoke curl.</li>
+    <li><strong>Give flames a shape.</strong> A tongue of flame has a wide root and a thin tip. Bend it with noise so it doesn’t look like a straight spike, and watch how far it stretches with its speed, or fast flames turn into long snakes.</li>
+    <li><strong>Color by heat.</strong> Give every pixel a heat value, and use it to pick a color from a gradient: white-yellow where it’s hottest, then orange, dark red and soot. Count thin edges as cooler, and one gradient gives you a bright core and a red rim. As rolling fire cools, the outside can turn to soot while the fire glows through the same lines like cracks.</li>
+    <li><strong>Make smoke from the same pieces.</strong> Smoke can use the same torn shapes without the glow. Watch thin smoke in front of a blue sky, because a thin dark film there can look violet.</li>
+    <li><strong>Let it glow and cover.</strong> Combine glowing light with covering what’s behind, so smoke can pass in front of the fire and the fire doesn’t wash out against a bright sky. Alpha compositing is the basic idea behind drawing see-through layers.</li>
+    <li><strong>Finish with embers.</strong> Small sparks that rise, drift in turbulence and wind, and fade out.</li>
+  </ol>
+  <h2>Where it stands</h2>
+  <p>Again, the new fire spell rounds aren’t in the development branch, and the work is paused. The hit needs a fuller, hotter core, daytime smoke has to be darker and denser, the tongues need a limit on their length, and the cost has to come down. The fire doesn’t light up the grass or people around it yet, and there’s no scorched ground or hot air.</p>
+  <p>The plan is to use noise for nearly all the fire. If large explosions still don’t convince, I’d try a short series of saved pictures just for those. No live fluid simulation.</p>
+  <h2>Where I talk about this in the dev logs</h2>
+  <ul class="related">
+    <li><a href="devlog-05.html">Devlog 05: the early fire spell, and the noise math behind it</a></li>
+  </ul>
+  <h2>Further reading</h2>
+  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <ul class="reading">
+    <li><a href="https://en.wikipedia.org/wiki/Particle_system">Particle system (Wikipedia)</a>. The basic idea of building effects out of many small particles.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Billboarding">Billboarding (Wikipedia)</a>. Flat cards that face the camera, which is how most particles are drawn.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin noise (Wikipedia)</a>. The classic gradient noise used for natural-looking randomness.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Value_noise">Value noise (Wikipedia)</a>. A simpler kind of noise, with random values on a grid smoothed between them.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Fractional_Brownian_motion">Fractional Brownian motion (Wikipedia)</a>. Adding noise at different scales to get detail at many sizes.</li>
+    <li><a href="https://iquilezles.org/articles/warp/">Inigo Quilez, “Domain warping”</a>. Using noise to move where you sample another noise, which makes shapes curl.</li>
+    <li><a href="https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph2007-curlnoise.pdf">Robert Bridson, Jim Hourihan and Marcus Nordenstam, “Curl-Noise for Procedural Fluid Flow” (PDF)</a>. A way to make noise that swirls like a fluid without simulating one, useful for smoke and fire motion.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Worley_noise">Worley noise (Wikipedia)</a>. Cellular noise, often used for the puffy shapes in clouds and smoke.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Black-body_radiation">Black-body radiation (Wikipedia)</a>. How the color of something glowing changes with its temperature, from red through orange to white.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Alpha_compositing">Alpha compositing (Wikipedia)</a>. How see-through layers are combined, including adding light versus covering what’s behind.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Flame">Flame (Wikipedia)</a>. What a real flame is and why it has its colors.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Smoke">Smoke (Wikipedia)</a>. Smoke and how it behaves.</li>
+  </ul>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More systems">
+    <a rel="prev" href="system-weather.html">← Weather</a>
+    <a href="systems.html">All systems</a>
+    <a rel="next" href="index.html">Showcase →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

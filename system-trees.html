@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trees &amp; Scatter — Accretion Engine Systems</title>
+  <meta name="description" content="What trees and scatter in Accretion Engine do, why they work that way, the general process for placing and drawing forests, and the public research behind it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html" aria-current="page">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>System:</span> Trees &amp; Scatter</h1>
+<p>A planet you can walk around needs things growing on it. Trees, stones and small plants are what make a hillside feel like a place instead of a shape. This page is about how those get placed and drawn.</p>
+  <h2>What it does</h2>
+  <p>Trees stand on the land, and as I walk closer each tree blends from a flat picture through progressively more detailed models. It used to switch from one shape to the next in a single frame, and now each change is a gradual blend. The same work fixed the light: under a low sun, the distant trees used to come out brighter than the ones up close.</p>
+  <figure>
+    <a href="assets/big26-walk.webp"><img loading="lazy" src="assets/big26-walk.webp" alt="A walk through grass past widely spaced trees."></a>
+    <figcaption>Walking past trees. Each tree blends between shapes as I get closer.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/look-7-trees.jpg"><img loading="lazy" src="assets/look-7-trees.jpg" alt="Trees in a meadow in sunshine, under clouds, in driving rain and at night."></a>
+    <figcaption>The same trees in different light.</figcaption>
+  </figure>
+  <h2>Why it works this way</h2>
+  <p>A forest is a lot of trees, and most of them are far away. Drawing every distant tree in full detail would cost a lot for something that only takes up a few pixels. So trees are drawn at different levels of detail depending on how far away they are. The hard part is changing between those levels without the player noticing a pop.</p>
+  <p>Placement matters too. If trees are scattered completely at random, they clump in some places and leave gaps in others. Nature tends to space things out more evenly than pure randomness does, while still looking natural.</p>
+  <h2>How trees and scatter get built</h2>
+  <ol>
+    <li><strong>Decide where things can grow.</strong> Use the land to decide where trees, stones and plants belong: height, slope, distance from the coast, and so on. The world’s seed keeps it the same every time.</li>
+    <li><strong>Place them with spacing.</strong> Poisson-disk sampling places points so that no two are closer than a minimum distance, but the positions still look random. That gives a natural spread without clumps and holes. Bridson’s method does it quickly.</li>
+    <li><strong>Put them on the ground.</strong> Each tree needs the height of the ground under it, so it stands on the land instead of floating or sinking.</li>
+    <li><strong>Make levels of detail.</strong> Give each tree a few models, from detailed up close to simple farther away, and a flat picture beyond those. Impostors, which are flat pictures of an object drawn on a card facing the camera, are the usual way to draw faraway things cheaply.</li>
+    <li><strong>Blend between levels.</strong> Instead of switching in one frame, blend gradually over a range of distances. One way is a dithered crossfade: a fixed pattern on the screen gives each pixel to one shape or the other, and the new shape gets more pixels as the distance changes. Nothing is transparent, so nothing needs sorting.</li>
+    <li><strong>Match the light.</strong> Make sure the flat pictures are lit the same way as the models, or distant trees will stand out as too bright or too dark.</li>
+    <li><strong>Load in order of importance.</strong> When the player jumps somewhere new, work out the trees first, and the ones that are near and visible before the rest. Distant land can wait a moment. What cut my waiting time after a jump was letting the questions about where the ground is under each tree go ahead of distant land, and letting trees go ahead of stones and small plants.</li>
+    <li><strong>Plan for distance.</strong> For forests to stay visible far away and in fast flight, the trees have to be worked out and drawn well beyond the close-up range, getting simpler with distance.</li>
+  </ol>
+  <h2>Where it stands</h2>
+  <p>The gradual blends between tree shapes are in the development branch. In the same walk, the sudden changes of the old version are gone or much weaker. What’s left is small: single dots can show in gaps between leaves and along thin trunks while a near tree changes, which is visible in a still picture and hardly in motion.</p>
+  <p>Forests don’t stay visible in fast flight yet. The work on forest tiles that should help with that isn’t in the development branch. In every tested build those tiles are only worked out, not drawn, and the code that draws them has never run in the engine.</p>
+  <p>Denser forest with closed crowns and clearings, and trees at any distance, are only planned.</p>
+  <h2>Where I talk about this in the dev logs</h2>
+  <ul class="related">
+    <li><a href="devlog-04.html">Devlog 04: tree blends, the forest waiting time, and flying</a></li>
+  </ul>
+  <h2>Further reading</h2>
+  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <ul class="reading">
+    <li><a href="https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf">Robert Bridson, “Fast Poisson Disk Sampling in Arbitrary Dimensions” (PDF)</a>. A simple, fast way to place points with a minimum distance between them.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Poisson_disk_sampling">Poisson disk sampling (Wikipedia)</a>. What Poisson-disk sampling is and why the results look natural.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Blue_noise">Blue noise (Wikipedia)</a>. The evenly spread randomness that Poisson-disk samples have.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)">Level of detail (Wikipedia)</a>. Drawing simpler versions of things as they get farther away.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Impostor">Impostor (Wikipedia)</a>. Flat pictures used in place of detailed models at a distance.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Billboarding">Billboarding (Wikipedia)</a>. Flat cards that turn to face the camera.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Ordered_dithering">Ordered dithering (Wikipedia)</a>. Fixed patterns that decide which pixels get drawn, the basis of a dithered crossfade.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Mipmap">Mipmap (Wikipedia)</a>. Smaller versions of a texture for things far away, useful for keeping distant pictures stable.</li>
+  </ul>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More systems">
+    <a rel="prev" href="system-terrain.html">← Terrain &amp; Valleys</a>
+    <a href="systems.html">All systems</a>
+    <a rel="next" href="system-sky.html">Sky &amp; Lighting →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

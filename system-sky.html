@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sky &amp; Lighting — Accretion Engine Systems</title>
+  <meta name="description" content="What the sky and lighting in Accretion Engine do, why they work that way, the general process for building sky, daylight and a night sky, and the public research behind it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html" aria-current="page">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>System:</span> Sky &amp; Lighting</h1>
+<p>The sky is the light for everything else. The grass, the sea, the trees and the smoke all end up looking the way they do because of what’s going on above them. So getting the sky right pays off everywhere.</p>
+  <h2>What it does</h2>
+  <p>The clouds have volume. They cut down the direct sun and give some of it back as soft light from all around. The land and the sea share the same sky and cloud shade. The planet turns under the sky, and that’s what gives me day and night, with the stars rising and setting. At night there’s a galaxy band, nebulae and stars, all made from the world seed. And smoke picks up the light wherever it is: pale at noon, orange at a clear sunset, dark in a storm and at night.</p>
+  <figure>
+    <a href="assets/look-4-light.jpg"><img loading="lazy" src="assets/look-4-light.jpg" alt="Cloud shadows from above and three views of daylight across grass."></a>
+    <figcaption>Clouds cut down the direct sun and give some of it back as soft light from all around.</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Day turning to night over a grassy plain" poster="assets/planets-day_into_night_01.png" src="assets/planets-day_into_night.mp4"></video>
+    <figcaption>The planet turns under the sky. That’s what gives me day and night.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/look-6-night.jpg"><img loading="lazy" src="assets/look-6-night.jpg" alt="A bright band of stars among green, purple and red nebulae."></a>
+    <figcaption>The night sky, with the galaxy band, nebulae and stars.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/look-10-smoke.jpg"><img loading="lazy" src="assets/look-10-smoke.jpg" alt="A plume over grass, pale at noon, orange at sunset and dark in rain and at night."></a>
+    <figcaption>Campfire smoke picks up the light where it is.</figcaption>
+  </figure>
+  <h2>Why it works this way</h2>
+  <p>Light in the real world bounces around. The sky itself is light scattered by the air, clouds block some sunlight and scatter the rest, and the ground throws light back up. If every surface used its own idea of the sky, they’d disagree, which is how I ended up with a sea that could be brighter than the clouds above it. So the goal is for everything to read its light from the same sky.</p>
+  <p>The night sky works the same way in reverse. The sky stands still and the planet turns under it, so the stars rise and set without me having to move them.</p>
+  <h2>How a sky and its lighting get built</h2>
+  <ol>
+    <li><strong>Scatter light in the air.</strong> The blue sky comes from sunlight scattering off the air, which is Rayleigh scattering. Haze and bigger particles scatter differently, which is Mie scattering. Atmospheric scattering models follow rays through the atmosphere and add up the light scattered toward you.</li>
+    <li><strong>Precompute what you can.</strong> Tracing the atmosphere for every pixel is expensive. A common approach is to compute the scattering ahead of time and store it in tables, then look it up each frame. Bruneton’s precomputed atmospheric scattering and Hillaire’s scalable sky and atmosphere technique are the references to read.</li>
+    <li><strong>Give the clouds volume.</strong> Treat clouds as a volume of density. March along each line of sight in steps, adding up how much cloud you pass through. That’s ray marching.</li>
+    <li><strong>Work out how much light gets through.</strong> Beer–Lambert extinction says the light that makes it through falls off exponentially with the density built up along the path.</li>
+    <li><strong>Light the ground from the sky.</strong> Add up the light coming from the sky and use it as the soft light on the land. Then work out how much sun the clouds let through to each spot, and how much soft light they give back.</li>
+    <li><strong>Turn the planet.</strong> Keep the stars fixed and rotate the planet under them. The sun’s height in the sky then follows from where you are and how far the planet has turned.</li>
+    <li><strong>Build the night sky from the seed.</strong> Place stars, a galaxy band and nebulae procedurally, so they’re the same every time for the same world. Give brighter stars more glow around them rather than a bigger dot, and let stars twinkle mostly near the horizon, where you’re looking through more air.</li>
+    <li><strong>Light small things the same way.</strong> Anything floating in the air, like smoke, should ask for the light at its own place using the same rules as the land: sun, clouds, sky, and light bounced from the ground.</li>
+  </ol>
+  <h2>Where it stands</h2>
+  <p>The new daylight, night sky and lit smoke are in the development branch. The night sky has stars, a galaxy band and nebulae.</p>
+  <p>Some of the nebulae are rings that still look drawn, and a fix for that is worked out but not built. The nebulae don’t light the land yet. Clouds don’t take away starlight or moonlight on the ground, so a stormy night isn’t darker there than a clear one, and that’s the next step. The sky light doesn’t know about roofs, so a cave or an overhang would get skylight it shouldn’t.</p>
+  <p>The ground at sunset is still darker than I’d like. Part of that is real, because a low sun only grazes level ground. Part of it comes from how I fade the skylight to keep the dusk I picked, and grass lets only a little of that low sun in between its blades. I haven’t measured how much each part adds yet.</p>
+  <h2>Where I talk about this in the dev logs</h2>
+  <ul class="related">
+    <li><a href="devlog-02.html">Devlog 02: sky, day and night in the new engine</a></li>
+    <li><a href="devlog-05.html">Devlog 05: clouds and daylight, the night sky, smoke and the dark ground at sunset</a></li>
+  </ul>
+  <h2>Further reading</h2>
+  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <ul class="reading">
+    <li><a href="https://ebruneton.github.io/precomputed_atmospheric_scattering/">Eric Bruneton, “Precomputed Atmospheric Scattering”</a>. A widely used method for rendering the sky and atmosphere from precomputed tables.</li>
+    <li><a href="https://sebh.github.io/publications/egsr2020.pdf">Sébastien Hillaire, “A Scalable and Production Ready Sky and Atmosphere Rendering Technique” (PDF)</a>. A newer, scalable approach to sky and atmosphere rendering.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Rayleigh_scattering">Rayleigh scattering (Wikipedia)</a>. Why the sky is blue and sunsets are red.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Mie_scattering">Mie scattering (Wikipedia)</a>. Scattering by particles closer to the size of the wavelength of light, like haze.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Diffuse_sky_radiation">Diffuse sky radiation (Wikipedia)</a>. The soft light that reaches the ground from the whole sky.</li>
+    <li><a href="https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf">Andrew Schneider and Nathan Vos, “The Real-time Volumetric Cloudscapes of Horizon Zero Dawn” (PDF)</a>. The well-known talk on drawing volumetric clouds in real time.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Beer%E2%80%93Lambert_law">Beer–Lambert law (Wikipedia)</a>. How light fades as it passes through something that absorbs or scatters it.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Volume_rendering">Volume rendering (Wikipedia)</a>. Ways of drawing things that have volume, like clouds and smoke.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Earth%27s_rotation">Earth’s rotation (Wikipedia)</a>. Why the sky seems to turn, which is really the ground turning under it.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Twinkling">Twinkling (Wikipedia)</a>. Why stars twinkle, mostly when they’re low in the sky.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Milky_Way">Milky Way (Wikipedia)</a>. The galaxy band across the night sky.</li>
+  </ul>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More systems">
+    <a rel="prev" href="system-trees.html">← Trees &amp; Scatter</a>
+    <a href="systems.html">All systems</a>
+    <a rel="next" href="system-weather.html">Weather →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

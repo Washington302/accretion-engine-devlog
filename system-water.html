@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving Water — Accretion Engine Systems</title>
+  <meta name="description" content="What moving water in Accretion Engine does, why it works that way, the general process for building flowing water, and the public research behind it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html" aria-current="page">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>System:</span> Moving Water</h1>
+<p>For a long time I had a whole ocean and still couldn’t pour water on the side of a mountain. Now I can. This page is about the water that moves across the land: poured water, springs, and the streams I’m working on now.</p>
+  <h2>What it does</h2>
+  <p>I can pour water into a hollow. It fills up, runs over the lowest part of the rim and starts filling the next one. Springs put out water and keep a stream going. The part I’m really happy with is that nothing in the engine knows what a hollow is. Water only moves between neighboring pieces of ground, and filling a hollow and spilling over into the next one just follows from that.</p>
+  <figure>
+    <a href="assets/look-9-poured-water.jpg"><img loading="lazy" src="assets/look-9-poured-water.jpg" alt="A teal pool spreading over a low rim into a second depression."></a>
+    <figcaption>Poured water fills the first hollow, runs over the lowest part of the rim and starts filling the next one.</figcaption>
+  </figure>
+  <p>The newer work is about making that moving water look like water. Standing waves stay in place while the water runs through them. Ripples run through the standing waves. Torn foam shows up only where the water breaks, a drop turns white and its foam drifts off in patches, and the pools lie calm. Rain rings sit on the water surface of the sea, ponds and streams, uneven and of different sizes and ages.</p>
+  <figure>
+    <a href="assets/water-0-before.jpg"><img loading="lazy" src="assets/water-0-before.jpg" alt="A grassy field with scattered rocks, small plants and trees along the horizon."></a>
+    <figcaption>Before: the ground where the stream goes.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/water-1-dug.jpg"><img loading="lazy" src="assets/water-1-dug.jpg" alt="The same field with a shallow trench cut across it, showing bare earth along the banks."></a>
+    <figcaption>The trench dug for the stream, before any water.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/water-2-near.jpg"><img loading="lazy" src="assets/water-2-near.jpg" alt="A stream running between sandy banks, with rocks breaking the surface and ripples across the water."></a>
+    <figcaption>The stream filled in. Rocks break the surface, and the water ripples around them.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/water-2-narrow.jpg"><img loading="lazy" src="assets/water-2-narrow.jpg" alt="A stream running through a narrow rocky channel with white water in the middle, opening into a calmer stretch."></a>
+    <figcaption>Rapids through the narrows, with white water where the stream squeezes through.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/water-2-drop.jpg"><img loading="lazy" src="assets/water-2-drop.jpg" alt="White water pouring over a drop into a clear pool, with the rocky bottom visible through the water."></a>
+    <figcaption>A drop turns white, and the pool below it is clear enough to see the bottom.</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Water pouring over a drop into a pool" poster="assets/water-2-drop.jpg" src="assets/water-clip-drop.mp4"></video>
+    <figcaption>The drop in motion. The foam drifts off in patches.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/water-3-low-sun-drop.jpg"><img loading="lazy" src="assets/water-3-low-sun-drop.jpg" alt="The same drop in low sunlight, with a bright reflection of the sun on the pool."></a>
+    <figcaption>The drop under a low sun, with the sun reflected on the pool.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/water-2-above.jpg"><img loading="lazy" src="assets/water-2-above.jpg" alt="A stream seen from above, with a shallow brown bed and a patch of white water at the right."></a>
+    <figcaption>From above you can see the bed through the shallow water, and the white water where it drops.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/water-4-rain-pool.jpg"><img loading="lazy" src="assets/water-4-rain-pool.jpg" alt="Heavy rain falling on a stream, with rain rings on the water surface."></a>
+    <figcaption>Rain on the stream. The rings are part of the water surface, uneven and of different sizes and ages.</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline muted loop preload="metadata" aria-label="Rain falling on the sea" poster="assets/water-rain-sea.jpg" src="assets/water-clip-rain-sea.mp4"></video>
+    <figcaption>Rain rings on the sea.</figcaption>
+  </figure>
+  <h2>Why it works this way</h2>
+  <p>Moving water on land is a different problem from the ocean. The ocean is mostly about the shape of the surface. Water on land is about where the water goes: downhill, into low spots, over rims, around rocks. So instead of a sum of waves, the usual approach is to keep track of how much water is sitting on each piece of ground and let it move toward wherever the water level is lower.</p>
+  <p>That’s also why the hollows take care of themselves. The ground at the bottom of a hollow can be lower than the rim, but the water level is what matters. Keep adding water and eventually the top of the water is higher than the lowest part of the rim, so out it goes.</p>
+  <p>The tradeoff is that a simple model like this keeps one water height per piece of ground. It’s fast and stable, but on its own it doesn’t give you splashes or curling water. That’s why the look of the surface, the foam, the ripples and the standing waves, is its own piece of work on top.</p>
+  <h2>How flowing water gets built</h2>
+  <p>Here’s the general process for flowing water, step by step.</p>
+  <ol>
+    <li><strong>Start with the ground.</strong> You need to know the height of the terrain everywhere the water can go. A heightfield, one height per point, is enough for most streams and ponds.</li>
+    <li><strong>Divide it into cells.</strong> Split the ground into a grid. Each cell stores the ground height and how much water is on it. The water surface level in a cell is the ground height plus the water depth.</li>
+    <li><strong>Compare neighbors.</strong> For each cell, look at the water surface level of the cells next to it. Water wants to move from a higher surface level to a lower one. The difference is what pushes it.</li>
+    <li><strong>Move water across the edges.</strong> Keep track of how much water crosses each edge, which is the flux. The shallow-water equations describe this properly. A popular, simpler version is the virtual pipe model, where each edge acts like a pipe between two cells and the flow through it speeds up or slows down depending on the level difference.</li>
+    <li><strong>Conserve the water.</strong> Whatever leaves one cell has to arrive in the next, apart from what you decide can leave the system, like water running into the sea or drying up. If you keep that rule, filling a basin and spilling over its lowest rim comes out for free.</li>
+    <li><strong>Step it forward.</strong> Repeat the flow step over and over with small time steps. Keep the steps small enough, or limit the speed, so the water doesn’t overshoot and start wobbling.</li>
+    <li><strong>Let it rest.</strong> Once the water stops moving, there’s no reason to keep simulating it. Only wake it up again when something changes, like more water being poured in.</li>
+    <li><strong>Add sources.</strong> A spring is just a cell that adds water. Pouring is the same thing under your control.</li>
+    <li><strong>Draw the surface.</strong> Turn the water depth in each cell into a surface you can see. Then give it the details that make it read as moving water: ripples, foam where the flow breaks, and the direction the water is travelling.</li>
+    <li><strong>Show the flow direction.</strong> Flow maps are a common way to do this. You store which way the water flows at each point and scroll a texture along that direction, so the surface looks like it’s moving with the current.</li>
+    <li><strong>Put foam where water breaks.</strong> Fast, rough water, drops and rapids are where real water turns white. Standing waves are a good example too: the wave stays in place while the water runs through it.</li>
+    <li><strong>Add rain.</strong> Rain hitting water makes rings that spread out. Making them part of the water surface, with different sizes and ages, keeps them from looking stamped on.</li>
+  </ol>
+  <h2>Where it stands</h2>
+  <p>Poured water and springs are in the development branch. The surface of the poured water is still plain color, teal where it’s shallow, blue where it’s deep and whiter where it’s fast, with no reflections, waves or real foam yet. You can’t swim in it, things don’t float in it, and I’m still pouring it with a command. Water doesn’t dig itself a bed either, so a spring on a smooth slope makes a wide, thin sheet.</p>
+  <p>The newer stream work, with the standing waves, torn foam, drops and rain rings in the pictures above, passed testing on December 29, 2026, but it isn’t merged yet. So treat it as in progress.</p>
+  <p>There are no lakes or rivers in the development branch yet. River paths are planned and in progress. Digging, dams that break, large lakes, springs players can make, and floods that keep going when nobody’s near are all still plans.</p>
+  <h2>Where I talk about this in the dev logs</h2>
+  <ul class="related">
+    <li><a href="devlog-03.html">Devlog 03: poured water, and the shallow-water math behind it</a></li>
+  </ul>
+  <h2>Further reading</h2>
+  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <ul class="reading">
+    <li><a href="https://en.wikipedia.org/wiki/Shallow_water_equations">Shallow water equations (Wikipedia)</a>. The equations behind water flowing over terrain, where the water is shallow compared to how far it spreads.</li>
+    <li><a href="https://matthias-research.github.io/pages/publications/hfFluid.pdf">Chentanez and Müller, “Real-time Simulation of Large Bodies of Water with Small Scale Details” (PDF)</a>. Heightfield water with small-scale detail on top, a good reference for combining flowing water with surface detail.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Open-channel_flow">Open-channel flow (Wikipedia)</a>. How water behaves in streams and channels open to the air.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Froude_number">Froude number (Wikipedia)</a>. The number that tells you whether a flow is calm or fast and rough, which matters for where water breaks.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Hydraulic_jump">Hydraulic jump (Wikipedia)</a>. What happens when fast, shallow water suddenly slows down and piles up, often with foam.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Standing_wave">Standing wave (Wikipedia)</a>. Waves that stay in place, like the standing waves in a stream.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Whitewater">Whitewater (Wikipedia)</a>. Why rough water turns white.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Capillary_wave">Capillary wave (Wikipedia)</a>. The small ripples on water, including the ones raindrops and wind make.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Fluid_animation">Fluid animation (Wikipedia)</a>. An overview of the ways fluids get simulated for graphics.</li>
+  </ul>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More systems">
+    <a rel="prev" href="system-ocean.html">← Ocean &amp; Waves</a>
+    <a href="systems.html">All systems</a>
+    <a rel="next" href="system-terrain.html">Terrain &amp; Valleys →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terrain &amp; Valleys — Accretion Engine Systems</title>
+  <meta name="description" content="What the terrain in Accretion Engine does, why it works that way, the general process for building mountains, gullies and valleys, and the public research behind it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html" aria-current="page">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>System:</span> Terrain &amp; Valleys</h1>
+<p>I can’t just use a pure noise field, because I don’t want an infinite terrain. I want a planet, which means you can walk around it and sail across it. So the land has to wrap all the way around a sphere and still look like real land up close.</p>
+  <h2>What it does</h2>
+  <p>All the land comes from the world’s seed. Nothing is placed by hand. The big shapes set the continents and coastlines and where mountains can stand. Mountains are built from height maps of real places, and they get gullies cut into them. Hills fill in the middle ground. And long, joined valleys run downhill, getting wider and deeper as more land drains into them.</p>
+  <figure>
+    <a href="assets/look-2-land.jpg"><img loading="lazy" src="assets/look-2-land.jpg" alt="Mountain slopes before and after gullies, above two views of a curved beach."></a>
+    <figcaption>Mountains before and after the gullies, above a smoothed far shore. That shore is a beach on a sea bay.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/look-8-valleys.jpg"><img loading="lazy" src="assets/look-8-valleys.jpg" alt="A broad grassy valley between hills, seen from above and from the valley floor."></a>
+    <figcaption>A long valley between hills. The valleys are dry. There are no lakes or rivers in the development branch yet.</figcaption>
+  </figure>
+  <h2>Why it works this way</h2>
+  <p>Land looks believable when it’s organized. Back on the Unreal planet I learned that large relief isn’t the same thing as large organized relief. I could make the ground very tall and still end up with noise that happened to be high, with no range, no valley and no floor.</p>
+  <p>Real mountains already have that organization, which is why I build mine from height maps of real places. And real land is shaped by water running over it for a very long time, so cutting gullies and routing valleys the way water would is a good way to get land that reads as real.</p>
+  <p>The ground is one height for each direction from the center of the planet. That’s simple and it works well for walking around, but it means there are no overhangs or caves.</p>
+  <h2>How terrain like this gets built</h2>
+  <p>Here’s the general process.</p>
+  <ol>
+    <li><strong>Lay down the big shapes.</strong> Start with a smooth, large-scale height map. It decides where the continents, coasts and mountain areas are. Noise is the usual starting point.</li>
+    <li><strong>Bring in mountain shapes.</strong> Take height maps, sometimes called stamps, of real mountains or ones you’ve made. Place them, turn them, mirror them and scale them, then blend them into the base land. Blending is interpolation: as you cross from one stamp to the next, one gets less weight and the other gets more.</li>
+    <li><strong>Cut gullies.</strong> Run water downhill over each mountain and let it wear the ground away. In a hydraulic erosion simulation, the more water passes through a spot and the steeper the slope, the more it can cut. Repeating that builds up the branching gullies you see on real slopes.</li>
+    <li><strong>Find where the water goes.</strong> For drainage, route each point to its downhill neighbor. Then add up the area feeding each point as you go downstream. Where routes meet, the area from both comes together. That’s flow accumulation, and it tells you where streams and valleys would form.</li>
+    <li><strong>Carve the valleys.</strong> Follow those routes downhill and cut valleys along them. Make each valley wider and deeper as the area draining into it grows, and keep its floor falling as it goes, so the valleys join up the way real ones do.</li>
+    <li><strong>Deal with closed hollows.</strong> Noise doesn’t have millions of years of rivers behind it, so it’s full of bowls. You can let a valley cut through a rim, up to some limit, or let it end in the hollow. About 60% of my land drains into closed hollows, and 40% reaches the sea. Those hollows are also places where lakes could go later.</li>
+    <li><strong>Add the middle ground.</strong> Layer noise at a few sizes for hills. Calm it down inside valleys so the hills don’t block them, and fade it out where it would get in the way, like at the coast.</li>
+    <li><strong>Draw it at every distance.</strong> Far away, the ground is drawn with big triangles. Make sure those coarse triangles still follow the real shape of the land, or things like beaches end up looking toothed from far away.</li>
+  </ol>
+  <h2>Where it stands</h2>
+  <p>The mountains, hills, foothills, gullies, the long joined valleys, the gentle low land and the smooth far shores are in the development branch. The valleys are dry, and there are no lakes or rivers yet.</p>
+  <p>Mountains and hills still look soft up close, and the ground materials are placeholders. Valley floors are plain, and the low land is very gentle. Most gullies stop partway down the mountain.</p>
+  <p>Next I want to work on landscape regions, starting with high plateaus, then canyons and mesas. Running the gullies all the way down to the foot, putting fans of rubble at the bottom and sharpening up the rock are ideas for after that.</p>
+  <h2>Where I talk about this in the dev logs</h2>
+  <ul class="related">
+    <li><a href="devlog-01.html">Devlog 01: the Unreal planet, and learning that large relief isn’t organized relief</a></li>
+    <li><a href="devlog-04.html">Devlog 04: stamp-based terrain, gullies and valleys</a></li>
+  </ul>
+  <h2>Further reading</h2>
+  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <ul class="reading">
+    <li><a href="https://en.wikipedia.org/wiki/Heightmap">Heightmap (Wikipedia)</a>. What a height map is: one height stored for each point on a grid.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Digital_elevation_model">Digital elevation model (Wikipedia)</a>. The real-world height maps of terrain that stamps like mine come from.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Interpolation">Interpolation (Wikipedia)</a>. How to blend between known values, which is what you need to blend stamps together.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Erosion_simulation">Erosion simulation (Wikipedia)</a>. An overview of simulating erosion on terrain, including hydraulic erosion.</li>
+    <li><a href="https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu">GPU Gems 3, Chapter 1: Generating Complex Procedural Terrains Using the GPU</a>. Building terrain on the graphics card, including erosion.</li>
+    <li><a href="https://blog.runevision.com/2026/03/fast-and-gorgeous-erosion-filter.html">Rune Skovbo Johansen, “Fast and Gorgeous Erosion Filter”</a>. A fast erosion filter that adds gullies to terrain that already exists. It’s the inspiration for my gully work, as I mentioned in Devlog 01.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Drainage_basin">Drainage basin (Wikipedia)</a>. The area of land that drains to one point, which is what flow accumulation measures.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Drainage_system_(geomorphology)">Drainage system (geomorphology) (Wikipedia)</a>. How streams join up into networks, and the patterns they form.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Endorheic_basin">Endorheic basin (Wikipedia)</a>. A closed basin where water drains inward and never reaches the sea.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Valley">Valley (Wikipedia)</a>. How valleys form and the shapes they take.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Gully">Gully (Wikipedia)</a>. Gullies and how running water cuts them.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Alluvial_fan">Alluvial fan (Wikipedia)</a>. The fan of rubble and sediment that builds up where a steep channel reaches flatter ground.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Plateau">Plateau (Wikipedia)</a>. Plateaus, the first of the landscape regions I want to work on next.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Canyon">Canyon (Wikipedia)</a>. Canyons, planned after the plateaus.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Mesa">Mesa (Wikipedia)</a>. Mesas, planned along with the canyons.</li>
+  </ul>
+  <p>Thanks for reading.</p>
+  <p>— Kaleb</p>
+  <nav class="posts" aria-label="More systems">
+    <a rel="prev" href="system-water.html">← Moving Water</a>
+    <a href="systems.html">All systems</a>
+    <a rel="next" href="system-trees.html">Trees &amp; Scatter →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>
