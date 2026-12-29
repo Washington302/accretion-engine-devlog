@@ -66,15 +66,43 @@
     <li><a href="devlog-02.html">Devlog 02: sky, day and night in the new engine</a></li>
     <li><a href="devlog-05.html">Devlog 05: clouds and daylight, the night sky, smoke and the dark ground at sunset</a></li>
   </ul>
-  <h2>Further reading</h2>
-  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <h2>Credits &amp; research</h2>
+  <p>These are the papers, talks, blog posts and videos behind this system, and I want to give them proper credit. They’re also here so you can go read the same things, figure out how they work, and build your own version.</p>
   <ul class="reading">
     <li><a href="https://ebruneton.github.io/precomputed_atmospheric_scattering/">Eric Bruneton, “Precomputed Atmospheric Scattering”</a>. A widely used method for rendering the sky and atmosphere from precomputed tables.</li>
     <li><a href="https://sebh.github.io/publications/egsr2020.pdf">Sébastien Hillaire, “A Scalable and Production Ready Sky and Atmosphere Rendering Technique” (PDF)</a>. A newer, scalable approach to sky and atmosphere rendering.</li>
+    <li><a href="https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf">Andrew Schneider and Nathan Vos, “The Real-time Volumetric Cloudscapes of Horizon Zero Dawn” (PDF)</a>. The well-known talk on drawing volumetric clouds in real time.</li>
+    <li><a href="https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/">Krzysztof Narkowicz, “ACES Filmic Tone Mapping Curve”</a>. A cheap fit of the ACES film curve, for turning bright light into screen colors.</li>
+    <li>Timothy Lottes, FXAA (NVIDIA, 2009). A fast way to smooth jagged edges.</li>
+    <li>Jimenez, Wu, Pesce and Jarabo, “Practical Realtime Strategies for Accurate Indirect Occlusion” (2016). The paper behind ground-truth ambient occlusion, which darkens corners and creases.</li>
+    <li><a href="https://github.com/GameTechDev/XeGTAO">Intel, XeGTAO</a>. An open implementation of that ambient occlusion paper.</li>
+    <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine">Epic Games, “Lumen Technical Details”</a>. How a big engine does bounced light, and where it has limits.</li>
+    <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine">Epic Games, “Lumen Performance Guide”</a>. What bounced light costs.</li>
+    <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2017/01/hfvisib.pdf">Snyder and Nowrouzezahrai, “Fast Soft Self-Shadowing on Dynamic Height Fields” (2008, PDF)</a>. Soft shadows cast across terrain stored as a height field.</li>
+    <li><a href="https://cs.cit.tum.de/cg/research/publications/2015/high-quality-shadows-for-streaming-terrain-rendering">TU Munich, “High-Quality Shadows for Streaming Terrain Rendering” (2015)</a>. Shadows across huge terrain that streams in.</li>
+    <li><a href="https://advances.realtimerendering.com/s2015/DynamicOcclusionWithSignedDistanceFields.pdf">Daniel Wright, “Dynamic Occlusion with Signed Distance Fields” (2015, PDF)</a>. Using distance fields for shadows and occlusion.</li>
+    <li><a href="https://arxiv.org/abs/2007.14394">“Signed Distance Fields Dynamic Diffuse Global Illumination” (arXiv 2020)</a>. Indirect light using signed distance fields.</li>
+    <li><a href="https://arxiv.org/abs/2301.11376">“Screen Space Indirect Lighting with Visibility Bitmask” (arXiv 2023)</a>. Screen-space indirect light that keeps track of visibility.</li>
+    <li><a href="https://jcgt.org/published/0008/02/01/paper-lowres.pdf">Majercik and others, “Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields” (JCGT 2019, PDF)</a>. Probe-based indirect light, known as DDGI.</li>
+    <li><a href="https://jcgt.org/published/0010/02/01/paper-lowres.pdf">Majercik and others, “Scaling Probe-Based Real-Time Dynamic Global Illumination for Production” (JCGT 2021, PDF)</a>. Scaling that probe approach up for production.</li>
+    <li><a href="https://github.com/NVIDIAGameWorks/RTXGI-DDGI">NVIDIA, RTXGI-DDGI</a>. Reference shaders for probe-based indirect light.</li>
+    <li><a href="https://www.realtimerendering.com/blog/cascaded-light-propagation-volumes-for-indirect-illumination/">Real-Time Rendering blog, “Cascaded Light Propagation Volumes for Indirect Illumination”</a>. Spreading light through a voxel grid, useful for light inside caves and houses.</li>
+    <li>Anton Kaplanyan, “Light Propagation Volumes in CryEngine 3” (SIGGRAPH 2009). The original light propagation volumes talk.</li>
+    <li><a href="https://developer.download.nvidia.com/GTC/PDF/GTC2012/PresentationPDF/SB134-Voxel-Cone-Tracing-Octree-Real-Time-Illumination.pdf">Cyril Crassin, “Voxel Cone Tracing and Sparse Voxel Octree for Real-Time Global Illumination” (GTC 2012, PDF)</a>. Global illumination by tracing cones through voxels.</li>
+    <li><a href="https://mini.gmshaders.com/p/radiance-cascades2">GM Shaders, “Radiance Cascades 2”</a>. A guest article on radiance cascades for indirect light.</li>
+    <li><a href="https://github.com/Chogan-Studios/RadianceCascade">Chogan-Studios, RadianceCascade</a>. An open radiance cascades implementation.</li>
+    <li><a href="https://www.reddit.com/r/GraphicsProgramming/comments/1ykopzg/vffgi_voxel_flood_fill_global_illumination_fully/">r/GraphicsProgramming, “VFFGI: Voxel Flood Fill Global Illumination”</a>. A community example of spreading light by flooding through voxels.</li>
+    <li><a href="https://www.cc.gatech.edu/~jarek/graphics/papers/07PortalsHaumont.pdf">Haumont, Debeir and Sillion, “Volumetric Cell-and-Portal Generation” (Eurographics 2003, PDF)</a>. Splitting indoor spaces into cells joined by portals.</li>
+    <li><a href="https://tomcc.github.io/2014/08/31/visibility-1.html">Tom Forsyth (Tommo), cave culling, part 1</a>. A simple idea for hiding caves nobody can see.</li>
+    <li><a href="https://tomcc.github.io/2014/08/31/visibility-2.html">Tom Forsyth (Tommo), cave culling, part 2</a>. The follow-up.</li>
+    <li><a href="https://juandiegomontoya.github.io/teardown_breakdown.html">Juan Diego Montoya, “Teardown Teardown”</a>. One frame of a voxel game taken apart, step by step.</li>
+    <li><a href="https://mgn.gg/enshrouded/holistic-engine">mgn.gg, “Enshrouded Engine: Holistic Voxel Tech”</a>. How another voxel game’s engine handles its world.</li>
+  </ul>
+  <h3>Background reading</h3>
+  <ul class="reading">
     <li><a href="https://en.wikipedia.org/wiki/Rayleigh_scattering">Rayleigh scattering (Wikipedia)</a>. Why the sky is blue and sunsets are red.</li>
     <li><a href="https://en.wikipedia.org/wiki/Mie_scattering">Mie scattering (Wikipedia)</a>. Scattering by particles closer to the size of the wavelength of light, like haze.</li>
     <li><a href="https://en.wikipedia.org/wiki/Diffuse_sky_radiation">Diffuse sky radiation (Wikipedia)</a>. The soft light that reaches the ground from the whole sky.</li>
-    <li><a href="https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf">Andrew Schneider and Nathan Vos, “The Real-time Volumetric Cloudscapes of Horizon Zero Dawn” (PDF)</a>. The well-known talk on drawing volumetric clouds in real time.</li>
     <li><a href="https://en.wikipedia.org/wiki/Beer%E2%80%93Lambert_law">Beer–Lambert law (Wikipedia)</a>. How light fades as it passes through something that absorbs or scatters it.</li>
     <li><a href="https://en.wikipedia.org/wiki/Volume_rendering">Volume rendering (Wikipedia)</a>. Ways of drawing things that have volume, like clouds and smoke.</li>
     <li><a href="https://en.wikipedia.org/wiki/Earth%27s_rotation">Earth’s rotation (Wikipedia)</a>. Why the sky seems to turn, which is really the ground turning under it.</li>

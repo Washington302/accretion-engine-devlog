@@ -59,16 +59,54 @@
   <ul class="related">
     <li><a href="devlog-05.html">Devlog 05: the early fire spell, and the noise math behind it</a></li>
   </ul>
-  <h2>Further reading</h2>
-  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <h2>Credits &amp; research</h2>
+  <p>These are the papers, talks, blog posts and videos behind this system, and I want to give them proper credit. They’re also here so you can go read the same things, figure out how they work, and build your own version.</p>
+  <ul class="reading">
+    <li><a href="https://iquilezles.org/articles/warp/">Inigo Quilez, “Domain Warping”</a>. Using noise to move where you sample another noise, which makes shapes curl.</li>
+    <li><a href="https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph2007-curlnoise.pdf">Robert Bridson, Jim Hourihan and Marcus Nordenstam, “Curl-Noise for Procedural Fluid Flow” (PDF)</a>. A way to make noise that swirls like a fluid without simulating one, useful for smoke and fire motion.</li>
+    <li><a href="https://www.cyanilux.com/tutorials/fire-shader-breakdown/">Cyanilux, “Fire/Flame Shader Breakdown”</a>. An easy start: one flame from moving noise.</li>
+    <li><a href="https://www.cyanilux.com/tutorials/tornado-shader-breakdown/">Cyanilux, “Tornado Shader Breakdown”</a>. Scrolling layers of texture on a mesh.</li>
+    <li><a href="https://simonschreibt.de/gat/stylized-vfx-in-rime/">Simon Trümpler, “Stylized VFX in RiME”</a>. Why simple shapes can look so good.</li>
+    <li><a href="https://simonschreibt.de/gat/four-vertex-volume/">Simon Trümpler, “The Four Vertex Volume”</a>. Why crossed planes are hard to make read as one volume.</li>
+    <li><a href="https://jangafx.com/insights/diablo-3-vfx-experiments">JangaFX, “Diablo 3 VFX Experiments”</a>. Layers of noise multiplied together.</li>
+    <li><a href="https://80.lv/articles/creating-a-campfire-vfx-in-ue4">80.lv, “Creating a Campfire VFX in UE4”</a>. Building a campfire effect.</li>
+    <li><a href="https://80.lv/articles/breakdown-magic-fire-effect-in-unity">80.lv, “Breakdown: Magic Fire Effect in Unity”</a>. A Hades-inspired magic fire.</li>
+    <li><a href="https://cgworld.jp/article/202206-cgw286-eldenring03.html">CGWORLD, Elden Ring effects making-of (Japanese)</a>. A look at the magic, skill and blood effects in Elden Ring.</li>
+    <li><a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-6-fire-vulcan-demo">GPU Gems, Chapter 6: Fire in the “Vulcan” Demo</a>. Fire with volume.</li>
+    <li><a href="https://developer.nvidia.com/gpugems/GPUGems/gpugems_ch38.html">GPU Gems, Chapter 38: Fast Fluid Dynamics Simulation on the GPU</a>. Simulating smoke and fluids on the graphics card.</li>
+    <li><a href="https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch23.html">GPU Gems 3, Chapter 23: High-Speed, Off-Screen Particles</a>. Drawing lots of particles cheaply.</li>
+    <li><a href="https://shaderbits.com/blog/creating-volumetric-ray-marcher">Shaderbits, “Creating a Volumetric Ray Marcher”</a>. Building a volumetric effect by marching rays through it.</li>
+    <li><a href="https://realtimevfx.com/t/stylized-zelda-camp-fire-breakdown/9613">Real Time VFX, “Stylized Zelda Camp Fire Breakdown”</a>. How a stylized campfire is eroded into shape.</li>
+    <li><a href="https://realtimevfx.com/t/simple-fire-shader-breakdown/11213">Real Time VFX, “Simple Fire Shader Breakdown”</a>. Two samples of one noise and a smooth edge, with random seeds so particles don’t move in sync.</li>
+    <li><a href="https://realtimevfx.com/t/tflow-motion-vector-generator/18214">Real Time VFX, “TFlow - Motion Vector Generator”</a>. Making motion-vector flipbooks.</li>
+    <li><a href="https://realtimevfx.com/t/vfx-basics-creating-the-scrolling-texture-with-mask-setup/1966">Real Time VFX, “VFX Basics - Creating the Scrolling Texture with Mask Setup”</a>. Scrolling textures with a mask, Diablo III style.</li>
+    <li><a href="https://realtimevfx.com/t/about-fire-from-infernal-velkoz/13491">Real Time VFX, “About Fire from Infernal Vel’Koz”</a>. Tips on eroding fire into shape.</li>
+    <li><a href="https://godotshaders.com/shader/spatial-fire-raymarched/">Dari0us, “Spatial Fire Raymarched v2.0” (Godot Shaders)</a>. Raymarched fire volumes.</li>
+    <li><a href="https://godotshaders.com/shader/hyper-vfx-fire-procedural-flame-with-soft-burn-out/">“HYPER VFX Fire: Procedural Flame with Soft Burn-Out” (Godot Shaders)</a>. A teardrop flame profile, sway that grows with height, and tips that tear into tongues.</li>
+    <li><a href="https://godotshaders.com/shader/radial-fire-2d/">ColorauGuiyino, “Radial Fire 2D” (Godot Shaders)</a>. Why noise for radial fire has to be taller than it is wide.</li>
+    <li><a href="https://godotshaders.com/shader/stylized-fire-3d/">GDQuest, “Stylized Fire (3D)” (Godot Shaders)</a>. World-space noise with erosion over a particle’s lifetime.</li>
+    <li><a href="https://vidar.games/posts/fireplace-blackbody-fire/">Vidar Games, “Fireplace Blackbody Fire”</a>. Fluid fire colored by blackbody radiation.</li>
+    <li><a href="https://knarkowicz.wordpress.com/2009/11/18/premultiplied-alpha/">Krzysztof Narkowicz, “Premultiplied Alpha”</a>. One draw that combines alpha blending and additive glow, so fire still reads in daylight.</li>
+    <li><a href="https://blog.febucci.com/2019/05/fire-shader/">Febucci, “Unity Fire Shader Tutorial”</a>. Stepped thresholds against a gradient mask.</li>
+    <li><a href="http://kevintoddfx.com/fire">Kevin Todd, “Fire”</a>. A flow map plus packed noise.</li>
+    <li><a href="https://medium.com/@myas.drmax/creating-fire-effects-principles-not-a-tutorial-a11f983ba7ec">Maxim “DrMax” Dorogov, “Creating Fire Effects: Principles, Not a Tutorial”</a>. An alpha-blended body plus an additive core.</li>
+    <li><a href="https://joseestrada.artstation.com/projects/PoJK1r">Jose Estrada, “RiME Fire Study” (ArtStation)</a>. A study of RiME’s fire.</li>
+    <li><a href="https://reeboolabs.itch.io/stylized-vfx-godot/devlog/1830238/dissolving-fire-and-smoke-puffs-in-godot-4-the-erosion-cut-in-our-particle-shader-and-how-much-of-each-puff-it-leaves">REEBOO Labs, “Dissolving Fire and Smoke Puffs in Godot 4: The Erosion Cut”</a>. The erosion cut for particle fire.</li>
+    <li><a href="https://jettelly.com/blog/breaking-down-a-stylized-explosion-vfx-made-in-godot/">Jettelly, “Breaking Down a Stylized Explosion VFX Made in Godot”</a>. Vertex displacement and a noise color ramp.</li>
+    <li><a href="https://sinevfx.github.io/TopDownEffectsDoc/CustomVertexStreams.html">SineVFX, “Custom Vertex Streams”</a>. Random UV offsets and dissolve progress per particle.</li>
+    <li><a href="https://papaya-games.itch.io/duck-in-town/devlog/95149/how-to-make-an-stylized-fire-shader">Papaya Games, “How to Make a Stylized Fire Shader”</a>. Annotated stylized fire shader code.</li>
+    <li><a href="https://www.youtube.com/watch?v=wFywnH-t_PI">shady poly, “Make A Fireball Flipbook Texture in Blender!” (video)</a>. Making fireball flipbook textures.</li>
+    <li><a href="https://www.youtube.com/watch?v=EMIuxMW6mpw">CG Cookie, “Blender Geometry Nodes: Crystal Growth” (video)</a>. Growing crystals outward from a surface, useful for ice effects.</li>
+    <li><a href="https://www.youtube.com/watch?v=LcsmTwvp4H8">BlenderMania, “Blender Tutorial - Creating Crystals With Geometry Nodes” (video)</a>. Crystal and ice effects.</li>
+    <li><a href="https://www.youtube.com/watch?v=hTGN7b4SmTw">Joey Carlino, “Grow Crystals with Blender Geometry Nodes” (video)</a>. Crystal and ice effects.</li>
+  </ul>
+  <h3>Background reading</h3>
   <ul class="reading">
     <li><a href="https://en.wikipedia.org/wiki/Particle_system">Particle system (Wikipedia)</a>. The basic idea of building effects out of many small particles.</li>
     <li><a href="https://en.wikipedia.org/wiki/Billboarding">Billboarding (Wikipedia)</a>. Flat cards that face the camera, which is how most particles are drawn.</li>
     <li><a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin noise (Wikipedia)</a>. The classic gradient noise used for natural-looking randomness.</li>
     <li><a href="https://en.wikipedia.org/wiki/Value_noise">Value noise (Wikipedia)</a>. A simpler kind of noise, with random values on a grid smoothed between them.</li>
     <li><a href="https://en.wikipedia.org/wiki/Fractional_Brownian_motion">Fractional Brownian motion (Wikipedia)</a>. Adding noise at different scales to get detail at many sizes.</li>
-    <li><a href="https://iquilezles.org/articles/warp/">Inigo Quilez, “Domain warping”</a>. Using noise to move where you sample another noise, which makes shapes curl.</li>
-    <li><a href="https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph2007-curlnoise.pdf">Robert Bridson, Jim Hourihan and Marcus Nordenstam, “Curl-Noise for Procedural Fluid Flow” (PDF)</a>. A way to make noise that swirls like a fluid without simulating one, useful for smoke and fire motion.</li>
     <li><a href="https://en.wikipedia.org/wiki/Worley_noise">Worley noise (Wikipedia)</a>. Cellular noise, often used for the puffy shapes in clouds and smoke.</li>
     <li><a href="https://en.wikipedia.org/wiki/Black-body_radiation">Black-body radiation (Wikipedia)</a>. How the color of something glowing changes with its temperature, from red through orange to white.</li>
     <li><a href="https://en.wikipedia.org/wiki/Alpha_compositing">Alpha compositing (Wikipedia)</a>. How see-through layers are combined, including adding light versus covering what’s behind.</li>

@@ -57,10 +57,59 @@
   <ul class="related">
     <li><a href="devlog-04.html">Devlog 04: tree blends, the forest waiting time, and flying</a></li>
   </ul>
-  <h2>Further reading</h2>
-  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <h2>Credits &amp; research</h2>
+  <p>These are the papers, talks, blog posts and videos behind this system, and I want to give them proper credit. They’re also here so you can go read the same things, figure out how they work, and build your own version.</p>
   <ul class="reading">
     <li><a href="https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf">Robert Bridson, “Fast Poisson Disk Sampling in Arbitrary Dimensions” (PDF)</a>. A simple, fast way to place points with a minimum distance between them.</li>
+    <li><a href="https://history.siggraph.org/learning/creation-and-rendering-of-realistic-trees-by-weber-and-penn/">Weber and Penn, “Creation and Rendering of Realistic Trees” (1995)</a>. A classic rule-based way to grow and draw trees.</li>
+    <li><a href="https://www.algorithmicbotany.org/papers/colonization.egwnp2007.html">Runions and others, “Modeling Trees with a Space Colonization Algorithm” (2007)</a>. Branches that grow toward the free space around them.</li>
+    <li><a href="https://doi.org/10.1145/1576246.1531364">Palubicki and others, “Self-Organizing Tree Models for Image Synthesis” (2009)</a>. Trees that shape themselves as they compete for light and space.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5906905/">“The Pipe Model Theory Half a Century On: A Review” (PMC)</a>. The idea that a branch is as thick as the branches it carries, reviewed.</li>
+    <li><a href="https://history.siggraph.org/learning/modeling-the-mighty-maple-by-bloomenthal/">Jules Bloomenthal, “Modeling the Mighty Maple” (SIGGRAPH 1985)</a>. Smooth surfaces wrapped around a branching skeleton.</li>
+    <li><a href="https://doi.org/10.1111/1467-8659.114">Jules Bloomenthal, “Bulge Elimination in Convolution Surfaces” (1997)</a>. Fixing the unwanted bulges where branches join.</li>
+    <li><a href="https://iquilezles.org/articles/smin/">Inigo Quilez, “Smooth Minimum”</a>. Smooth unions that blend shapes together, handy where branches meet.</li>
+    <li><a href="https://www.algorithmicbotany.org/papers/hanan.dis1992.html">James Hanan, “Parametric L-systems” (1992)</a>. Growing branching plants from rewriting rules.</li>
+    <li><a href="https://graphics.stanford.edu/papers/ecosys/">Deussen and others, “Realistic Modeling and Rendering of Plant Ecosystems” (1998)</a>. Placing plants across a landscape so they form natural communities.</li>
+    <li><a href="https://80.lv/articles/real-time-procedural-placement-in-horizon-zero-dawn">80.lv, “Real-Time Procedural Placement in Horizon Zero Dawn”</a>. How a big game fills a landscape with plants by rules.</li>
+    <li><a href="https://github.com/dgreenheck/ez-tree">dgreenheck, EZ-Tree</a>. A free, open tree generator to play with.</li>
+    <li><a href="https://github.com/MaximeHerpin/modular_tree">Maxime Herpin, modular_tree (MTree)</a>. An open modular tree generator.</li>
+    <li><a href="https://github.com/dsforza96/tree-gen">dsforza96, tree-gen</a>. Trees generated with a space colonization algorithm.</li>
+    <li><a href="https://docs.blender.org/manual/en/3.6/addons/add_curve/sapling.html">Blender Manual, Sapling Tree Gen</a>. Blender’s parametric tree generator, based on Weber and Penn.</li>
+    <li><a href="https://github.com/jarikomppa/proctree">Jari Komppa, proctree</a>. A small open procedural tree generator.</li>
+    <li><a href="https://diglib.eg.org/items/93fc78c0-71fa-4511-8564-a7e5268bf27a">Kuth and others, “Real-Time GPU Tree Generation” (HPG 2025)</a>. Growing tree geometry on the graphics card.</li>
+    <li><a href="https://arxiv.org/abs/2502.04762">“Autoregressive Generation of Static and Growing Trees” (arXiv)</a>. Research on generating trees, including trees that grow.</li>
+    <li><a href="https://cs.purdue.edu/cgvlab/www/resources/papers/Li-Sigg-2025-stressful.pdf">Li and others, “Stressful Tree Modeling: Breaking Branches with Strands” (2025, PDF)</a>. Modeling branches that break.</li>
+    <li><a href="https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch06.html">GPU Gems 3, Chapter 6: GPU-Generated Procedural Wind Animations for Trees</a>. Making trees move in the wind.</li>
+    <li><a href="https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-4-next-generation-speedtree-rendering">GPU Gems 3, Chapter 4: Next-Generation SpeedTree Rendering</a>. Drawing lots of trees efficiently.</li>
+    <li><a href="https://docs.speedtree.com/doku.php?id=wind_overview">SpeedTree documentation, wind overview</a>. Vertex-shader wind, with simpler wind for distant trees.</li>
+    <li><a href="https://ericchadwick.com/img/tree_shading_examples.html">Eric Chadwick, “Tree Shading Examples”</a>. Using bent normals so clumps of leaves shade like a volume.</li>
+    <li><a href="https://www.ludicon.com/castano/blog/articles/computing-alpha-mipmaps/">Ignacio Castaño, “Computing Alpha Mipmaps”</a>. Keeping leaf cutouts from thinning out as they get farther away.</li>
+    <li><a href="https://yummers.dev/hemi-octahedral-impostors.html">“Hemi-Octahedral Impostors”</a>. Drawing distant trees as pictures taken from many angles.</li>
+    <li><a href="https://meshoptimizer.org/">Arseny Kapoulkine, meshoptimizer</a>. Simplifying meshes, useful for making simpler tree versions for a distance.</li>
+    <li><a href="https://dev.epicgames.com/documentation/unreal-engine/nanite-foliage">Epic Games, “Nanite Foliage”</a>. How Unreal draws dense foliage.</li>
+    <li><a href="https://dev.epicgames.com/documentation/unreal-engine/procedural-vegetation-editor-in-unreal-engine">Epic Games, “Procedural Vegetation Editor”</a>. Growing trees from a skeleton inside the editor.</li>
+    <li><a href="https://dev.epicgames.com/documentation/unreal-engine/nanite-assemblies">Epic Games, “Nanite Assemblies”</a>. Building foliage out of repeated instanced parts.</li>
+    <li><a href="https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf">Haar and Aaltonen, “GPU-Driven Rendering Pipelines” (SIGGRAPH 2015, PDF)</a>. Letting the graphics card decide what to draw.</li>
+    <li><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">Brian Karis and others, “Nanite: A Deep Dive” (SIGGRAPH 2021, PDF)</a>. A deep look at Unreal’s virtualized geometry.</li>
+    <li><a href="https://www.vkguide.dev/docs/gpudriven/compute_culling/">Vulkan Guide, “Compute Based Culling”</a>. Not drawing what nobody can see.</li>
+    <li><a href="https://github.com/zeux/niagara">zeux, niagara</a>. A Vulkan renderer written from scratch on stream, with GPU-driven rendering.</li>
+    <li><a href="https://ferri.dev/project/two-pass-hzb-occlusion-culling/">ferri.dev, “Two Pass HZB Occlusion Culling”</a>. Skipping things hidden behind hills and other objects.</li>
+    <li><a href="https://www.youtube.com/watch?v=Ibe1JBF5i5Y">GDC, “Procedural Grass in ‘Ghost of Tsushima’” (video)</a>. Grass that moves in the wind.</li>
+    <li><a href="https://www.youtube.com/watch?v=aZr-mWAzoTg">Unreal Engine, “The Future of Nanite Foliage” (Unreal Fest Stockholm 2025, video)</a>. Where Unreal’s foliage rendering is going.</li>
+    <li><a href="https://www.youtube.com/watch?v=EdNkm0ezP0o">Unreal Engine, “Large Scale Animated Foliage in The Witcher 4 Unreal Engine 5 Tech Demo” (video)</a>. Huge amounts of animated foliage in a tech demo.</li>
+    <li><a href="https://www.youtube.com/watch?v=6qtqVPqiwI4">Unreal Engine, “Megascans Vegetation: What’s New and What’s Next” (Unreal Fest Orlando 2025, video)</a>. A preview of foliage features like wind, growth and seasons.</li>
+    <li><a href="https://www.youtube.com/watch?v=VBcVLzeqYk8">Unreal Engine, “Megascans Vegetation: What’s New and What’s Coming Soon” (Unreal Fest Bali 2025, video)</a>. The Bali version of that preview.</li>
+    <li><a href="https://www.youtube.com/watch?v=zfFq5e8Pxz0">Unreal Engine, “Growing Trees in Unreal Engine: PVE 5.8 New Features and Roadmap” (Unreal Fest Chicago 2026, video)</a>. New features in Unreal’s Procedural Vegetation Editor.</li>
+    <li><a href="https://www.youtube.com/watch?v=VC_NUxbeA0E">Toni Macaroni, “[Chlorophyll Engine] 10M Trees - 15km² Test” (video)</a>. Proof that one person’s engine can show a forest that big.</li>
+    <li><a href="https://www.youtube.com/watch?v=uR5EvBWxN14">Toni Macaroni, “Custom Engine Forest Showcase” (video)</a>. A forest rendered in a custom engine.</li>
+    <li><a href="https://www.youtube.com/watch?v=8v5MoWP-pzc">Toni Macaroni, “[Godot Forest] SSILVB test, better LOD transitions and optimizations” (video)</a>. Smoother transitions between levels of detail in a forest.</li>
+    <li><a href="https://www.youtube.com/watch?v=HCwiPzI1x5Q">Coding Quests, “How Open World Games Fake Forests” (video)</a>. From millions of triangles to a forest that runs.</li>
+    <li><a href="https://www.youtube.com/watch?v=U2nBOOR_PP4">Karl Bittner, “Plants, Polygons and Pixels: Large-Scale Vegetation Rendering in Godot” (video)</a>. Rendering vegetation at large scale.</li>
+    <li><a href="https://www.youtube.com/watch?v=DjNHFXtF8rs">Bart Wilmink, “The Long Road to a Million Trees” (GodotCon 2026, video)</a>. Getting a huge number of trees to render.</li>
+    <li><a href="https://www.youtube.com/watch?v=smuY3w-rWro">IGoByLotsOfNames, “Achieving Infinite Render Distance in my game” (video)</a>. Keeping faraway things visible without drawing all of them.</li>
+  </ul>
+  <h3>Background reading</h3>
+  <ul class="reading">
     <li><a href="https://en.wikipedia.org/wiki/Poisson_disk_sampling">Poisson disk sampling (Wikipedia)</a>. What Poisson-disk sampling is and why the results look natural.</li>
     <li><a href="https://en.wikipedia.org/wiki/Blue_noise">Blue noise (Wikipedia)</a>. The evenly spread randomness that Poisson-disk samples have.</li>
     <li><a href="https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)">Level of detail (Wikipedia)</a>. Drawing simpler versions of things as they get farther away.</li>

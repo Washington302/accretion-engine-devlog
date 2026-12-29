@@ -62,11 +62,66 @@
     <li><a href="devlog-02.html">Devlog 02: the ocean math that came over to Accretion Engine</a></li>
     <li><a href="devlog-03.html">Devlog 03: fixing the light on the sea, and the “How does it work?” math</a></li>
   </ul>
-  <h2>Further reading</h2>
-  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <h2>Credits &amp; research</h2>
+  <p>These are the papers, talks, blog posts and videos behind this system, and I want to give them proper credit. They’re also here so you can go read the same things, figure out how they work, and build your own version.</p>
   <ul class="reading">
     <li><a href="https://jtessen.people.clemson.edu/reports/papers_files/coursenotes2004.pdf">Jerry Tessendorf, “Simulating Ocean Water” (course notes, PDF)</a>. The classic reference for building an ocean from a spectrum and an FFT, including choppy waves and the Jacobian for foam.</li>
     <li><a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models">GPU Gems, Chapter 1: Effective Water Simulation from Physical Models</a>. A friendly walk through Gerstner waves and summing them up for real-time water.</li>
+    <li><a href="https://doi.org/10.1145/2791261.2791267">Christopher J. Horvath, “Empirical Directional Wave Spectra for Computer Graphics” (DigiPro 2015)</a>. A practical way to decide which wave sizes run in which direction.</li>
+    <li><a href="https://doi.org/10.1029/JZ069i024p05181">Pierson and Moskowitz, “A Proposed Spectral Form for Fully Developed Wind Seas” (1964)</a>. The spectrum for a sea that has had all the wind it can take.</li>
+    <li>Hasselmann and others, the JONSWAP study (1973). How waves grow with the distance the wind blows over the water, the fetch.</li>
+    <li><a href="https://doi.org/10.1029/JC090iC01p00975">Bouws and others, “Similarity of the Wind Wave Spectrum in Finite Depth Water” (TMA, 1985)</a>. How the spectrum changes when the water gets shallow.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/5/3/1520-0485_1975_005_0410_optoer_2_0_co_2.xml">Kitaigorodskii, Krasitskii and Zaslavskii, “On Phillips’ Theory of Equilibrium Range in the Spectra of Wind-Generated Gravity Waves” (1975)</a>. The finite-depth factor behind that shallow-water spectrum.</li>
+    <li><a href="https://swanmodel.sourceforge.io/download/zip/swantech.pdf">SWAN team, “SWAN Scientific and Technical Documentation” (PDF)</a>. The technical manual of the SWAN wave model, which writes out these spectra and how they are limited.</li>
+    <li><a href="https://doi.org/10.1098/rsta.1985.0054">Donelan, Hamilton and Hui, “Directional Spectra of Wind-Generated Ocean Waves” (1985)</a>. How wave energy spreads around the wind’s direction.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/5/4/1520-0485_1975_005_0750_ootdso_2_0_co_2.xml">Mitsuyasu and others, “Observations of the Directional Spectrum of Ocean Waves Using a Cloverleaf Buoy” (1975)</a>. More measurements of how waves spread around the wind.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/20/7/1520-0485_1990_020_0966_esoww_2_0_co_2.xml">Banner, “Equilibrium Spectra of Wind Waves” (1990)</a>. The shape of the spectrum at the short-wave end.</li>
+    <li><a href="https://journals.pan.pl/Content/99964/mainfile.pdf">Stanisław R. Massel, “On the Geometry of Ocean Surface Waves” (Oceanologia, 2011, PDF)</a>. A survey of ocean wave shapes and spectra, including the directional spreading formulas.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/10/12/1520-0485_1980_010_2094_opldoo_2_0_co_2.xml">Monahan and O’Muircheartaigh, “Optimal Power-Law Description of Oceanic Whitecap Coverage Dependence on Wind Speed” (1980)</a>. How much of the sea turns white with foam as the wind picks up.</li>
+    <li><a href="https://doi.org/10.1098/rspa.1976.0092">Longuet-Higgins and Cokelet, “The Deformation of Steep Surface Waves on Water” (1976)</a>. A numerical way to follow a wave as it steepens and overturns.</li>
+    <li><a href="https://digitalcommons.uri.edu/oce_facpubs/207">Grilli, Svendsen and Subramanya, “Breaking Criterion and Characteristics for Solitary Waves on Slopes”</a>. When and how waves break as they run up a slope.</li>
+    <li><a href="https://doi.org/10.1145/1073204.1073298">Zhu and Bridson, “Animating Sand as a Fluid” (2005)</a>. The paper that brought the FLIP fluid method into graphics, used for splashes.</li>
+    <li>Batty and others (2007). Fluid simulation work behind the splash when a wave lands.</li>
+    <li><a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/class-of-elliptical-freesurface-flows/A9F414B83321C675C69F9A86F72124DF">New, “A Class of Elliptical Free-Surface Flows” (1983)</a>. Exact shapes for curved water surfaces, useful for checking the tunnel inside a curling wave.</li>
+    <li><a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/parametric-solutions-for-breaking-waves/6513918A73FA0255C3D51BA2CCDF8DBB">Longuet-Higgins, “Parametric Solutions for Breaking Waves” (1982)</a>. Mathematical shapes for the front of a breaking wave.</li>
+    <li><a href="https://doi.org/10.3390/JMSE8040296">“Wave Breaker Types on a Smooth and Impermeable 1:10 Slope” (Journal of Marine Science and Engineering, 2020)</a>. Lab measurements of which slope makes which kind of breaker.</li>
+    <li><a href="https://bioone.org/journals/Journal-of-Coastal-Research/volume-2007/issue-234/05-0566.1/Predictive-Formulas-for-Breaker-Depth-Index-and-Breaker-Type/10.2112/05-0566.1.pdf">Camenen and Larson, “Predictive Formulas for Breaker Depth Index and Breaker Type” (2007)</a>. Formulas for how deep the water is when a wave breaks, and what kind of breaker it becomes.</li>
+    <li><a href="https://manoa.hawaii.edu/exploringourfluidearth/physical/coastal-interactions/wave-coast-interactions">University of Hawaii, “Wave-Coast Interactions”</a>. Waves meeting the shore, explained in plain language with pictures.</li>
+    <li><a href="https://visualcomputing.ist.ac.at/publications/2020/MPWWBa">Jeschke and others, “Making Procedural Water Waves Boundary-Aware” (2020)</a>. Procedural waves that react to the coast, beaches and rocks.</li>
+    <li><a href="https://matthias-research.github.io/pages/publications/breakingWaves.pdf">Thürey and others, “Real-time Breaking Waves for Shallow Water Simulations” (PDF)</a>. Adding breaking waves on top of a shallow-water simulation.</li>
+    <li><a href="https://github.com/GarrettGunnell/Water">Garrett Gunnell (Acerola), Water repository</a>. Open code for sum-of-sines and FFT water, shared alongside his videos.</li>
+    <li><a href="https://www.youtube.com/watch?v=yPfagLeUa7k">Acerola, “I Tried Simulating The Entire Ocean” (video)</a>. The video that goes with that water code, walking through FFT ocean simulation.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Plunging_breaker_(Sand_Beach,_Mt._Desert_Island,_Maine,_USA)_6.jpg">Wikimedia Commons, plunging breaker at Sand Beach, Maine (photo)</a>. A real plunging breaker to compare against.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Breaking_wave_types.svg">Wikimedia Commons, breaking wave types (drawing)</a>. A drawing of the different ways waves break.</li>
+    <li><a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-floor-features">NOAA, “Ocean Floor Features”</a>. The shelf, the slope and the deep ocean floor, for the sea floor under the waves.</li>
+    <li><a href="https://oceanexplorer.noaa.gov/ocean-fact/what-are-abyssal-plains/">NOAA Ocean Exploration, “What Are Abyssal Plains?”</a>. The flat plains of the deep ocean.</li>
+    <li><a href="https://oceanexplorer.noaa.gov/expedition-feature/19deepsearch-background-canyons/">NOAA Ocean Exploration, North Carolina submarine canyons</a>. Canyons cut into the edge of the continental shelf.</li>
+    <li><a href="https://pubs.usgs.gov/imap/2809/pdf/bathy.pdf">USGS, “Hawaii’s Volcanoes Revealed” (map I-2809, PDF)</a>. A bathymetry map of the underwater volcanoes around Hawaii.</li>
+    <li><a href="https://pubs.usgs.gov/pp/0529c/report.pdf">USGS, “Atlantic Continental Shelf and Slope of the United States” (Professional Paper 529-C, PDF)</a>. The shape of the shelf and slope off the Atlantic coast.</li>
+    <li><a href="https://science.nasa.gov/earth/earth-observatory/little-bahama-bank-89060/">NASA Earth Observatory, “Little Bahama Bank”</a>. A shallow bank seen from above.</li>
+  </ul>
+  <h3>Further reading</h3>
+  <p>These are papers from an ocean reading list, good places to go deeper on wave spectra, growth and breaking.</p>
+  <ul class="reading">
+    <li><a href="https://doi.org/10.1017/S0022112058000550">Phillips, “The Equilibrium Range in the Spectrum of Wind-Generated Waves” (1958)</a>. The high-frequency part of the spectrum that later wave spectra build on.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/6/2/1520-0485_1976_006_0200_apwpm_2_0_co_2.xml">Hasselmann and others, “A Parametric Wave Prediction Model” (1976)</a>. Wave growth limited by fetch and duration, built on JONSWAP.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/22/12/1520-0485_1992_022_1389_rditog_2_0_co_2.xml">Kahma and Calkoen, “Reconciling Discrepancies in the Observed Growth of Wind-Generated Waves” (1992)</a>. Fetch-limited growth curves.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/14/8/1520-0485_1984_014_1271_oteoaf_2_0_co_2.xml">Komen, Hasselmann and Hasselmann, “On the Existence of a Fully Developed Wind-Sea Spectrum” (1984)</a>. Whether a sea ever really reaches the fully developed limit.</li>
+    <li><a href="https://doi.org/10.1016/S1571-9952(99)X8001-9">I. R. Young, “Wind Generated Ocean Waves” (1999)</a>. A textbook on how wind waves grow, including in finite depth.</li>
+    <li><a href="https://polar.ncep.noaa.gov/waves/wavewatch/manual.v5.16.pdf">WAVEWATCH III Development Group, user manual and system documentation, version 5.16 (PDF)</a>. The manual of NOAA’s wave model, with dispersion and spectral conventions.</li>
+    <li><a href="https://journals.ametsoc.org/view/journals/phoc/10/8/1520-0485_1980_010_1264_dwsodj_2_0_co_2.xml">D. E. Hasselmann, Dunckel and Ewing, “Directional Wave Spectra Observed during JONSWAP 1973” (1980)</a>. The other standard way to describe directional spreading.</li>
+    <li><a href="https://archimer.ifremer.fr/doc/00091/20226/17877.pdf">Elfouhaily and others, “A Unified Directional Spectrum for Long and Short Wind-Driven Waves” (1997, PDF)</a>. A spectrum that covers both long waves and short ripples.</li>
+    <li><a href="https://doi.org/10.9753/icce.v16.32">Battjes and Janssen, “Energy Loss and Set-Up Due to Breaking of Random Waves” (1978)</a>. How waves lose energy as they break in shallow water.</li>
+    <li><a href="https://currents.soest.hawaii.edu/ocn_data_analysis_files/ThorntonGuza1983.pdf">Thornton and Guza, “Transformation of Wave Height Distribution” (1983, PDF)</a>. Wave heights in the surf zone.</li>
+    <li><a href="https://doi.org/10.1029/2005JC003158">Anguelova and Webster, “Whitecap Coverage from Satellite Measurements” (2006)</a>. A later review of how much of the sea is covered by whitecaps.</li>
+    <li><a href="https://developer.download.nvidia.com/assets/gameworks/downloads/regular/events/cgdc15/CGDC2015_ocean_simulation_en.pdf">Tim Tcheblokov, “Ocean Simulation and Rendering in War Thunder” (CGDC 2015, PDF)</a>. How a shipped game handles ocean wave cascades and detail at distance.</li>
+    <li><a href="https://tore.tuhh.de/dspace-cris-server/api/core/bitstreams/8dc34c7a-f9f1-4d34-bebe-d397ac76b9f4/content">F.-J. Flügge, “Realtime GPGPU FFT Ocean Water Simulation” (2017, PDF)</a>. A thesis that writes out FFT ocean cascades and tiling.</li>
+    <li><a href="https://repositum.tuwien.at/bitstream/20.500.12708/7037/2/Gamper%20Thomas%20-%202018%20-%20Ocean%20surface%20generation%20and%20rendering.pdf">Thomas Gamper, “Ocean Surface Generation and Rendering” (MSc thesis, 2018, PDF)</a>. Another written-out take on cascades and tiling.</li>
+    <li><a href="https://jcgt.org/published/0014/01/05/paper.pdf">Algis, Bramas, Darles and Aveneau, “Arc Blanc: A Real Time Ocean Simulation Framework” (JCGT 2025, PDF)</a>. An open description of splitting a spectrum into cascades.</li>
+    <li><a href="https://hal.science/inria-00443630/">Bruneton, Neyret and Holzschuch, “Real-time Realistic Ocean Lighting using Seamless Transitions from Geometry to BRDF” (2010)</a>. Lighting and detail for the ocean far from the camera.</li>
+  </ul>
+  <h3>Background reading</h3>
+  <ul class="reading">
     <li><a href="https://en.wikipedia.org/wiki/Wind_wave">Wind wave (Wikipedia)</a>. Background on how wind builds waves, with the wave spectra, including JONSWAP, described further down the page.</li>
     <li><a href="https://en.wikipedia.org/wiki/Dispersion_(water_waves)">Dispersion (water waves) (Wikipedia)</a>. How wave speed depends on wavelength and depth, with the deep and shallow water cases.</li>
     <li><a href="https://en.wikipedia.org/wiki/Fast_Fourier_transform">Fast Fourier transform (Wikipedia)</a>. What an FFT is and why it’s fast enough to do every frame.</li>
@@ -77,6 +132,7 @@
     <li><a href="https://en.wikipedia.org/wiki/Fresnel_equations">Fresnel equations (Wikipedia)</a>. How much light a surface reflects depending on the angle you look at it.</li>
     <li><a href="https://en.wikipedia.org/wiki/Sun_glitter">Sun glitter (Wikipedia)</a>. How sunlight reflects off a rough water surface into sparkles.</li>
     <li><a href="https://en.wikipedia.org/wiki/Caustic_(optics)">Caustic (optics) (Wikipedia)</a>. The bright lines light makes when it’s focused by a curved surface, like the waves overhead.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Iribarren_number">Iribarren number (Wikipedia)</a>. One number that tells which beach makes which kind of breaker.</li>
   </ul>
   <p>Thanks for reading.</p>
   <p>— Kaleb</p>

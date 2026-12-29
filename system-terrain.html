@@ -60,15 +60,49 @@
     <li><a href="devlog-01.html">Devlog 01: the Unreal planet, and learning that large relief isn’t organized relief</a></li>
     <li><a href="devlog-04.html">Devlog 04: stamp-based terrain, gullies and valleys</a></li>
   </ul>
-  <h2>Further reading</h2>
-  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <h2>Credits &amp; research</h2>
+  <p>These are the papers, talks, blog posts and videos behind this system, and I want to give them proper credit. They’re also here so you can go read the same things, figure out how they work, and build your own version.</p>
+  <ul class="reading">
+    <li><a href="https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu">GPU Gems 3, Chapter 1: Generating Complex Procedural Terrains Using the GPU</a>. Building terrain on the graphics card, including erosion.</li>
+    <li><a href="https://blog.runevision.com/2026/03/fast-and-gorgeous-erosion-filter.html">Rune Skovbo Johansen, “Fast and Gorgeous Erosion Filter”</a>. A fast erosion filter that adds gullies to terrain that already exists. It’s the inspiration for my gully work, as I mentioned in Devlog 01.</li>
+    <li><a href="https://www.youtube.com/watch?v=r4V21_uUK8Y">runevision, “Fast &amp; Gorgeous Erosion Filter Explained” (video)</a>. The companion video to that blog post.</li>
+    <li><a href="https://blog.runevision.com/2026/01/phacelle-cheap-directional-noise.html">Rune Skovbo Johansen, “Phacelle: Cheap Directional Noise”</a>. The directional noise behind that erosion filter.</li>
+    <li><a href="https://www.shadertoy.com/view/sf23W1">runevision, erosion filter on Shadertoy (sf23W1)</a>. Runevision’s erosion filter shader, the one the reference widget and later ports were built from.</li>
+    <li><a href="https://www.shadertoy.com/view/7ljcRW">Felix Westin (Fewes), “Terrain Erosion Noise” (Shadertoy)</a>. An earlier erosion-noise shader that the later filters build on.</li>
+    <li><a href="https://www.shadertoy.com/view/MtGcWh">Clay John, “Eroded Terrain Noise” (Shadertoy)</a>. The original version of that erosion-noise technique.</li>
+    <li><a href="https://blog.rmwinslow.com/maps/erosion.html">Robert Winslow, “Erosion Filter”</a>. A standalone widget that applies the erosion filter to height maps.</li>
+    <li><a href="https://github.com/korbindeman/bevy_erosion_filter">korbindeman, bevy_erosion_filter</a>. An open port of the erosion filter, handy as a cross-check.</li>
+    <li><a href="https://transvoxel.org/">Eric Lengyel, “The Transvoxel Algorithm”</a>. How to join fine and coarse voxel terrain without cracks. The tables are free to use.</li>
+    <li><a href="https://github.com/EricLengyel/Transvoxel">Eric Lengyel, Transvoxel lookup tables</a>. The tables themselves, under the MIT license.</li>
+    <li><a href="https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/">Boris the Brave, “Dual Contouring Tutorial”</a>. Another way to build a surface from a 3D field, one that keeps sharp edges.</li>
+    <li><a href="https://history.siggraph.org/learning/dual-contouring-of-hermite-data-by-ju-losasso-schaefer-and-warren/">Ju, Losasso, Schaefer and Warren, “Dual Contouring of Hermite Data” (SIGGRAPH 2002)</a>. The original dual contouring paper.</li>
+    <li><a href="http://ngildea.blogspot.com/2014/11/implementing-dual-contouring.html">Nick Gildea, “Implementing Dual Contouring”</a>. A practical walkthrough of dual contouring for voxel worlds.</li>
+    <li><a href="https://www.youtube.com/watch?v=2mpklUE7BfA">Daniel P H Fox (Daydream), “Superfast multithreaded terrain generation!” (video)</a>. Building a multi-threaded voxel terrain generator, from noise and cliffs to caves and topsoil.</li>
+    <li><a href="https://doi.org/10.1016/j.cageo.2013.04.024">Barnes, Lehman and Mulla, “Priority-Flood” (2014)</a>. Filling depressions in elevation data and labeling watersheds, so you can tell where water would collect.</li>
+    <li>Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. Real elevation data behind many of the landform scans.</li>
+    <li><a href="https://github.com/tilezen/joerd/blob/master/docs/data-sources.md">Mapzen / Tilezen terrain tiles, data sources</a>. Free elevation data of the real world, including USGS, NOAA and other national data, behind the rest of the scans.</li>
+    <li><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen / Tilezen terrain tiles, attribution</a>. The credits for those data providers.</li>
+    <li><a href="https://docs.gaea.app/reference/nodes/surface/bomber.html">QuadSpinner, Gaea “Bomber” node</a>. Scattering copies of a heightfield across terrain, a model for terrain stamps.</li>
+    <li><a href="https://help.world-machine.com/topic/device-instance-scattering/">World Machine, “Instance Scattering”</a>. Stamp scattering with random position, size, rotation and opacity.</li>
+    <li><a href="https://www.bitethebytes.com/products/world-creator/features">BiteTheBytes, World Creator features</a>. Terrain-aware selectors like slope, height and curvature that decide where effects apply.</li>
+    <li><a href="https://dev.epicgames.com/documentation/unreal-engine/landscape-patch-system?application_version=5.9">Epic Games, “Landscape Patch System”</a>. Texture patches applied on a separate edit layer.</li>
+    <li><a href="https://dev.epicgames.com/documentation/unreal-engine/landscape-blueprint-brushes-in-unreal-engine?lang=en-US">Epic Games, “Landscape Blueprint Brushes”</a>. A stack of brushes that don’t destroy earlier work and can be reordered.</li>
+    <li><a href="https://gerigory.github.io/GDC2021-Samurai-Landscapes-Building-and-Rendering-Tsushima-Island-on-PS4/">Sucker Punch, “Building and Rendering Tsushima Island on PS4” (GDC 2021)</a>. How Ghost of Tsushima’s landscapes were built and rendered.</li>
+    <li><a href="https://science.nasa.gov/earth/earth-observatory/mount-fuji-japan-39099/">NASA Earth Observatory, “Mount Fuji, Japan”</a>. Real slopes and mountain feet to compare against.</li>
+    <li><a href="https://science.nasa.gov/earth/earth-observatory/viedma-glacier-and-mt-fitzroy-argentina-2074/">NASA Earth Observatory, “Viedma Glacier and Mt. Fitzroy, Argentina”</a>. Real mountain shapes to compare against.</li>
+    <li><a href="https://science.nasa.gov/earth/earth-observatory/ridges-and-valleys-of-the-upper-mississippi-152262/">NASA Earth Observatory, “Ridges and Valleys of the Upper Mississippi”</a>. Real ridges and valleys to compare against.</li>
+    <li><a href="https://science.nasa.gov/photojournal/zagros-mountains-iran-srtm-shaded-relief/">NASA, “Zagros Mountains, Iran, SRTM Shaded Relief”</a>. Folded mountain ridges seen from above.</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Alpamayo.jpg">Wikimedia Commons, Alpamayo (photo)</a>. A mountain to compare against.</li>
+    <li><a href="https://www.nps.gov/subjects/caves/solution-caves.htm">National Park Service, “Solution Caves”</a>. How caves form in rock that dissolves.</li>
+    <li><a href="https://www.nps.gov/maca/learn/nature/how-mammoth-cave-formed.htm">National Park Service, “How Mammoth Cave Formed”</a>. The story of how one huge cave system formed.</li>
+    <li><a href="https://www.nps.gov/arch/learn/nature/geologicformations.htm">National Park Service, Arches geologic formations</a>. How arches and other rock formations form.</li>
+  </ul>
+  <h3>Background reading</h3>
   <ul class="reading">
     <li><a href="https://en.wikipedia.org/wiki/Heightmap">Heightmap (Wikipedia)</a>. What a height map is: one height stored for each point on a grid.</li>
     <li><a href="https://en.wikipedia.org/wiki/Digital_elevation_model">Digital elevation model (Wikipedia)</a>. The real-world height maps of terrain that stamps like mine come from.</li>
     <li><a href="https://en.wikipedia.org/wiki/Interpolation">Interpolation (Wikipedia)</a>. How to blend between known values, which is what you need to blend stamps together.</li>
     <li><a href="https://en.wikipedia.org/wiki/Erosion_simulation">Erosion simulation (Wikipedia)</a>. An overview of simulating erosion on terrain, including hydraulic erosion.</li>
-    <li><a href="https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu">GPU Gems 3, Chapter 1: Generating Complex Procedural Terrains Using the GPU</a>. Building terrain on the graphics card, including erosion.</li>
-    <li><a href="https://blog.runevision.com/2026/03/fast-and-gorgeous-erosion-filter.html">Rune Skovbo Johansen, “Fast and Gorgeous Erosion Filter”</a>. A fast erosion filter that adds gullies to terrain that already exists. It’s the inspiration for my gully work, as I mentioned in Devlog 01.</li>
     <li><a href="https://en.wikipedia.org/wiki/Drainage_basin">Drainage basin (Wikipedia)</a>. The area of land that drains to one point, which is what flow accumulation measures.</li>
     <li><a href="https://en.wikipedia.org/wiki/Drainage_system_(geomorphology)">Drainage system (geomorphology) (Wikipedia)</a>. How streams join up into networks, and the patterns they form.</li>
     <li><a href="https://en.wikipedia.org/wiki/Endorheic_basin">Endorheic basin (Wikipedia)</a>. A closed basin where water drains inward and never reaches the sea.</li>
@@ -78,6 +112,7 @@
     <li><a href="https://en.wikipedia.org/wiki/Plateau">Plateau (Wikipedia)</a>. Plateaus, the first of the landscape regions I want to work on next.</li>
     <li><a href="https://en.wikipedia.org/wiki/Canyon">Canyon (Wikipedia)</a>. Canyons, planned after the plateaus.</li>
     <li><a href="https://en.wikipedia.org/wiki/Mesa">Mesa (Wikipedia)</a>. Mesas, planned along with the canyons.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Marching_cubes_algorithm">Marching cubes (Wikipedia)</a>. How to turn a 3D field into a surface, which is what makes caves and digging possible.</li>
   </ul>
   <p>Thanks for reading.</p>
   <p>— Kaleb</p>

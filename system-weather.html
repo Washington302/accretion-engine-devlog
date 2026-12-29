@@ -61,13 +61,40 @@
   <ul class="related">
     <li><a href="devlog-05.html">Devlog 05: storm fog, lightning, snow and the “How does it work?” section</a></li>
   </ul>
-  <h2>Further reading</h2>
-  <p>Here’s the public research I’d point you to if you want to build something like this yourself. Start wherever makes sense for you.</p>
+  <h2>Credits &amp; research</h2>
+  <p>These are the papers, talks, blog posts and videos behind this system, and I want to give them proper credit. They’re also here so you can go read the same things, figure out how they work, and build your own version.</p>
+  <ul class="reading">
+    <li><a href="https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf">Andrew Schneider and Nathan Vos, “The Real-time Volumetric Cloudscapes of Horizon Zero Dawn” (PDF)</a>. Volumetric clouds drawn by stepping through them, which is the same idea used for fog in the air.</li>
+    <li><a href="https://www.slideshare.net/colinbb/gdc2014-deformable-snow-rendering-in-batman-arkham-origins">Colin Barré-Brisebois, “Deformable Snow Rendering in Batman: Arkham Origins” (GDC 2014 slides)</a>. Footprints and trails pressed into snow.</li>
+    <li><a href="https://80.lv/articles/breakdown-mud-and-water-of-spintires/">80.lv, “Breakdown: Mud and Water of Spintires”</a>. Mud and water that react to vehicles.</li>
+    <li><a href="https://80.lv/articles/creating-snow-deformation-system-for-large-terrains-in-godot">80.lv, “How To Create Snow Deformation System In Godot”</a>. Snow trails across large terrains.</li>
+    <li><a href="https://ep.liu.se/ecp/013/007/ecp01307.pdf">Ohlsson and Seipel, “Real-time Rendering of Accumulated Snow” (PDF)</a>. A short, simple rule for where snow lies.</li>
+    <li><a href="https://www.cs.ubc.ca/labs/imager/th/2000/Fearing2000/">Paul Fearing, “Computer Modelling of Fallen Snow” (PhD thesis, 2000)</a>. Modeling snow piling up on surfaces.</li>
+    <li><a href="https://history.siggraph.org/learning/modeling-the-accumulation-of-wind-driven-snow-by-feldman-and-obrien/">Feldman and O’Brien, “Modeling the Accumulation of Wind-Driven Snow” (2002)</a>. Snow drifts shaped by the wind.</li>
+    <li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9D28335437B0D4732991D0137A96EDFD/S0022143000201330a.pdf/simulating-complex-snow-distributions-in-windy-environments-using-snowtran-3d.pdf">Liston and others, “Simulating Complex Snow Distributions in Windy Environments Using SnowTran-3D” (PDF)</a>. A model of how wind moves snow around real terrain.</li>
+    <li><a href="https://doi.org/10.1002/hyp.1238">Winstral and Marks, “Simulating Wind Fields and Snow Redistribution Using Terrain-Based Parameters” (2002)</a>. Using terrain to estimate where wind shelters the snow.</li>
+    <li><a href="https://avalanche.org/avalanche-encyclopedia/terrain/slope-characteristics/slope-angle/">Avalanche.org, “Slope Angle”</a>. Which slope angles hold snow and which let it slide.</li>
+    <li><a href="https://www.eoas.ubc.ca/courses/atsc113/snow/met_concepts/07-met_concepts/07b-newly-fallen-snow-density/">UBC EOAS, “Newly Fallen Snow Density”</a>. How heavy fresh snow is.</li>
+    <li><a href="https://cloudatlas.wmo.int/en/clouds-definitions.html">WMO, International Cloud Atlas, “Definitions of Clouds”</a>. The official definitions of cloud levels and types.</li>
+    <li><a href="https://www.noaa.gov/jetstream/clouds/four-core-types-of-clouds">NOAA JetStream, “The Four Core Types of Clouds”</a>. Cloud types and the heights they form at.</li>
+    <li><a href="https://www.eoas.ubc.ca/courses/atsc113/flying/met_concepts/01-met_concepts/01d-ceilings/zlcl.html">UBC EOAS, “LCL Computation”</a>. A rule of thumb for the height of cloud bases.</li>
+    <li><a href="https://web.ics.purdue.edu/~dchavas/teaching/interactive/cloud-formation.html">Purdue, “Cloud Formation &amp; the LCL”</a>. The same cloud-base rule, explained interactively.</li>
+    <li><a href="https://www.weather.gov/ama/preciptypes">National Weather Service Amarillo, “Winter Precipitation Types”</a>. When snow, sleet or freezing rain falls.</li>
+    <li><a href="https://www.nssl.noaa.gov/education/svrwx101/winter/types/">NOAA NSSL, “Severe Weather 101: Winter Weather Types”</a>. Snow, sleet and freezing rain in short form.</li>
+    <li><a href="https://www.nssl.noaa.gov/education/svrwx101/hail/">NOAA NSSL, “Severe Weather 101: Hail Basics”</a>. How hail forms.</li>
+    <li><a href="https://www.noaa.gov/jetstream/synoptic/types-of-weather-phenomena">NOAA JetStream, “Types of Weather Phenomena”</a>. Rain, drizzle, hail, fog and mist.</li>
+    <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-properties-in-unreal-engine">Epic Games, “Volumetric Cloud Component Properties”</a>. Cloud layer altitude and height settings.</li>
+    <li><a href="https://bigsoundbank.com">Joseph Sardin, BigSoundBank</a>. Free recordings released as CC0, including surf and thunder used as placeholders.</li>
+    <li><a href="https://bigsoundbank.com/small-waves-and-beach-2-s1448.html">BigSoundBank, “Small Waves and Beach #2”</a>. A surf recording.</li>
+    <li><a href="https://bigsoundbank.com/thunder-s2718.html">BigSoundBank, “Thunder #1”</a>. A thunder recording.</li>
+    <li><a href="https://bigsoundbank.com/thunder-8-s3181.html">BigSoundBank, “Thunder #8”</a>. A thunder recording.</li>
+    <li><a href="https://bigsoundbank.com/thunder-11-s3184.html">BigSoundBank, “Thunder #11”</a>. A thunder recording.</li>
+  </ul>
+  <h3>Background reading</h3>
   <ul class="reading">
     <li><a href="https://en.wikipedia.org/wiki/Fog">Fog (Wikipedia)</a>. What fog is and how it forms.</li>
     <li><a href="https://en.wikipedia.org/wiki/Visibility">Visibility (Wikipedia)</a>. How far you can see through the air, and how fog and haze reduce it.</li>
     <li><a href="https://en.wikipedia.org/wiki/Beer%E2%80%93Lambert_law">Beer–Lambert law (Wikipedia)</a>. How light fades as it passes through fog or cloud.</li>
-    <li><a href="https://advances.realtimerendering.com/s2015/The%20Real-time%20Volumetric%20Cloudscapes%20of%20Horizon%20-%20Zero%20Dawn%20-%20ARTR.pdf">Andrew Schneider and Nathan Vos, “The Real-time Volumetric Cloudscapes of Horizon Zero Dawn” (PDF)</a>. Volumetric clouds drawn by stepping through them, which is the same idea used for fog in the air.</li>
     <li><a href="https://en.wikipedia.org/wiki/Lightning">Lightning (Wikipedia)</a>. How lightning works, including the separate strokes in a flash.</li>
     <li><a href="https://en.wikipedia.org/wiki/Thunder">Thunder (Wikipedia)</a>. The sound lightning makes, and why it arrives after the flash.</li>
     <li><a href="https://en.wikipedia.org/wiki/Speed_of_sound">Speed of sound (Wikipedia)</a>. How fast sound travels, which sets the delay between lightning and thunder.</li>
