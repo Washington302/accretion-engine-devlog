@@ -18,6 +18,8 @@
     <a href="devlog-03.html">Devlog 03</a>
     <a href="devlog-04.html">Devlog 04</a>
     <a href="devlog-05.html" aria-current="page">Devlog 05</a>
+    <a href="devlog-06.html">Devlog 06</a>
+    <a href="devlog-07.html">Devlog 07</a>
   </nav>
 </header>
 <main>
@@ -26,7 +28,7 @@
   <h1><span>Devlog 05:</span> Sky, Weather, Snow, Smoke, and Early Fire VFX</h1>
   <p>How do I get bright orange campfire smoke at sunset when the clouds are blocking the sun? And how come I can get that much light on the smoke when I can hardly get any on the grass?</p>
   <p>I can tell you exactly why the smoke was orange. I’m still working out how much of what’s happening to the grass is my fault.</p>
-  <p>The new daylight, storm fog and lightning, night sky, snow and campfire smoke are in the development branch as of December 28, 2026. The new fire effect at the end of this post is still early work.</p>
+  <p>The new daylight, storm fog and lightning, night sky, snow and campfire smoke are in the development branch right now. The new fire effect at the end of this post is still early work.</p>
   <h2>How much light gets through a cloud?</h2>
   <p>The clouds have volume. The graphics card steps through them along the line you’re looking down. I do that for a quarter of the pixels each frame and fill in the rest from earlier frames.</p>
   <p>Now, I’ve got a whole sky up there. How much light does it actually put on the grass? I add up the light from the engine’s own sky and keep it in a little table. If I know how high the sun is and how high that patch of grass is, I can look up the skylight there. The land reads from the same table, and sunlit ground throws some light back up.</p>

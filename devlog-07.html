@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog 07: Forests, Biomes, Cut-Out Leaves, Canyons, and Rocky Coasts — Accretion Engine</title>
+  <meta name="description" content="Dense forests and biome climate zones, twig culling, cut-out 3D leaves, canyons and mesas, planned sea cliffs, and a planet-scale teaser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+    <a href="devlog-06.html">Devlog 06</a>
+    <a href="devlog-07.html" aria-current="page">Devlog 07</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>Devlog 07:</span> Forests, Biomes, Cut-Out Leaves, Canyons, and Rocky Coasts</h1>
+
+  <p>This one is a tour of the big quality leaps happening across trees, ground cover, landforms, and coastlines—plus a look at what is still broken or only on paper right now. Same deal as Devlog 06: every section is tagged so you can tell what is actually in <code>dev</code> versus what is still on a branch or still a plan.</p>
+
+  <div class="status-legend" aria-label="Status key">
+    <span><b class="tag tag-dev">IN DEV</b> In the development branch, tested</span>
+    <span><b class="tag tag-building">BEING BUILT</b> Working on a branch, not in dev yet</span>
+    <span><b class="tag tag-plan">PLAN</b> On paper only</span>
+  </div>
+
+  <h2><span class="tag tag-dev">IN DEV</span> Dense forests, forest floors, and eight climate zones</h2>
+  <p>Forests finally feel like actual forests instead of scattered trees on bare turf. In <code>dev</code> right now you get dense canopy coverage, a forest floor of its own underneath, and sharp meadow grass up close. Plants follow the biome using an eight-zone climate map, and trees are lit once and shown from far away as pre-lit pictures of themselves so you can look out over miles of woods without melting the GPU.</p>
+
+  <figure>
+    <a href="assets/forest-500m.jpg"><img src="assets/forest-500m.jpg" alt="Dense rolling forest canopy seen from 500 meters up"></a>
+    <figcaption><span class="tag tag-dev">IN DEV</span> Dense forest coverage from 500 meters up.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="assets/forest-floor.jpg"><img src="assets/forest-floor.jpg" alt="Ground-level view inside a forest with thick grass blades, wildflowers, and sunlit tree trunks"></a>
+    <figcaption><span class="tag tag-dev">IN DEV</span> Down on the forest floor with sharp meadow grass and dappled sun.</figcaption>
+  </figure>
+
+  <h2><span class="tag tag-building">BEING BUILT</span> Faster twigs, the 7 km border, redwoods, and cut-out leaves</h2>
+  <p>A lot of the heaviest forest work is still on branches and actively changing. First up: <strong>only drawing the twigs you can see</strong>. All of my frame times here come from my old Quadro T2000 laptop, not a modern desktop gaming PC—so treat them as a baseline for how much work got cut, not what a desktop rig will run. Looking straight ahead in the forest, plants and trees dropped from 21.2 ms down to 17.3 ms; looking up into the canopy dropped from 15.8 ms to 10.2 ms. The picture stays identical: from 120 meters, not a single pixel differs. I’m still shy of my 12 ms goal, though. I also checked whether cutting sides off trunks and branches would help, and dropped that idea after counting—it would only have saved about 0.6 ms.</p>
+
+  <figure>
+    <a href="assets/forest-twigs-120m.jpg"><img src="assets/forest-twigs-120m.jpg" alt="Dense forest canopy at 120 meters with twig culling enabled"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Twig culling from 120 meters: faster to draw, zero pixel difference.</figcaption>
+  </figure>
+
+  <p><strong>The border where the trees end:</strong> individual trees draw out to 7 km, and behind that a “canopy” painted onto the terrain takes over. The first try failed—the distant canopy looked smooth and dark right next to the grainy 3D trees. One likely culprit is the grass color getting painted over the forest. The corrected version hasn’t gone into the engine yet, and forests still don’t stay visible during fast flight.</p>
+
+  <figure>
+    <a href="assets/forest-5km-border.jpg"><img src="assets/forest-5km-border.jpg" alt="High-altitude view at 5 kilometers showing the transition from grainy trees to the distant canopy"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Looking out toward the 7 km border where individual trees hand off to the distant land canopy.</figcaption>
+  </figure>
+
+  <p><strong>Redwoods:</strong> the scale finally feels right—standing next to them makes a human-sized marker look tiny—but the bark looked like tiger stripes. The bark has been redone, so far only in drawings outside the engine.</p>
+
+  <figure>
+    <a href="assets/forest-redwoods.jpg"><img src="assets/forest-redwoods.jpg" alt="Towering redwood trunks with a red human-height scale bar and early tiger-stripe bark"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Redwood scale check (the red bar is human height). Size feels right; the tiger-stripe bark is being replaced.</figcaption>
+  </figure>
+
+  <p><strong>Plants from cut-out leaves:</strong> this one is my favorite jump of the bunch. Instead of low-poly diamond clumps, individual leaves are generated as pictures, cut out cleanly, and assembled into real 3D plants. So far fern, daisy, and hazel are tested outside the engine—look at the hazel bush on the bottom right compared to the blocky version in the engine today. Generated leaves may stay for good, while ground and rock will move to real scans.</p>
+
+  <figure>
+    <a href="assets/leaves-cutout-trial.jpg"><img src="assets/leaves-cutout-trial.jpg" alt="Side-by-side comparison of fern, daisy, and hazel plants: current blocky engine versions on the left versus new cut-out 3D leaf plants on the right"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Outside-the-engine leaf trial: today’s plants on the left, new cut-out 3D leaves on the right (fern, daisy, and hazel).</figcaption>
+  </figure>
+
+  <p><strong>Seasons and why the world is still too green:</strong> along the way we caught two goofy bugs—pines and redwoods were dropping their needles in winter, and the far forest kept all its leaves. Autumn tree colors don’t exist yet. And zooming out to the whole planet makes one thing obvious: everything is still way too green. Desert and savanna plants are up next so dry biomes stop wearing the same grass color as temperate hills.</p>
+
+  <figure>
+    <a href="assets/biomes-green-vs-goal.jpg"><img src="assets/biomes-green-vs-goal.jpg" alt="World map comparing today's single green grass color across the planet against the biome-colored ground and grass goal"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Top: today’s single grass color across the whole planet. Bottom: the goal, where each biome gets its own ground and grass tones.</figcaption>
+  </figure>
+
+  <h2><span class="tag tag-building">BEING BUILT</span> Canyons, plateaus, mesas, and a deeper sea floor</h2>
+  <p>On the terrain branch, landforms are branching out past rolling mountains into plateaus, canyons, and mesas driven by real height maps. The sea floor is getting deeper too—down to almost 5 km at its deepest instead of a shallow tub.</p>
+  <p>One experiment we tried and pulled back out: putting finer geometry only on canyon walls. It doubled loading times and only improved the very closest walls, so it wasn’t worth the tax.</p>
+
+  <figure>
+    <a href="assets/terrain-canyon-walls.jpg"><img src="assets/terrain-canyon-walls.jpg" alt="Wide canyon walls and flat mesa rims on the terrain branch"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Canyon walls and plateaus starting from real height maps (not in dev yet).</figcaption>
+  </figure>
+
+  <figure>
+    <a href="assets/terrain-plateau-walls.jpg"><img src="assets/terrain-plateau-walls.jpg" alt="Steep plateau walls lit by a low sun throwing long shadows across the flats"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Steep plateau walls catching low-angle sunlight.</figcaption>
+  </figure>
+
+  <h2><span class="tag tag-plan">PLAN</span> Rocky coasts and sea cliffs</h2>
+  <p>Today, there is not a single cliff standing at the sea anywhere on the planet—every coastline sits around 3 meters high and slopes gently into the water. That’s about to change. Below is a plan drawing (not in the engine yet) comparing today’s flat 3-meter shelf against the rocky coast and sea stacks we are starting to build now.</p>
+
+  <figure>
+    <a href="assets/coast-cliff-plan.jpg"><img src="assets/coast-cliff-plan.jpg" alt="Greyscale plan drawing comparing today's flat coastline against planned vertical sea cliffs and sea stacks"></a>
+    <figcaption><span class="tag tag-plan">PLAN</span> Plan drawing—not in the engine yet. Top left: today’s flat coast from a boat. Rest: the planned rocky cliffs and sea stacks.</figcaption>
+  </figure>
+
+  <h2><span class="tag tag-plan">PLAN</span> Teaser: planets of any size</h2>
+  <p>Right now the example planet has a 500 km radius (and about 60% of its land still drains into closed hollows). The long-term plan—strictly on paper and small offline trials right now, with nothing in the engine yet—is to scale the exact same rules up to planets as big as Jupiter. The idea is splitting a planet into hierarchical levels from global down to local regions so any spot can be worked out without knowing the whole planet at once.</p>
+  <p>The paper trials already taught one huge lesson: rivers and mountains have to be built in the right order. When large mountains are known first, rivers fit them—at worst 0.36% of river cells end up too high, compared to up to 27% around a mountain in the round before. Small mountains and two gorges that cut way too deep are still open, so don’t read this as big planets working yet. It’s just the roadmap.</p>
+
+  <h2>How does it work?</h2>
+  <p>Two public graphics techniques tie together a lot of what’s in this post—one for crisp leaves, one for waves hitting cliffs:</p>
+  <ul>
+    <li><strong>Alpha-cutout leaves, alpha-to-coverage, translucency, and wind sway:</strong> rendering thousands of tiny leaves with standard alpha blending forces you to sort every triangle back-to-front or live with ugly overlap bugs. Hard alpha testing avoids sorting, but makes edges shimmer and alias at a distance. <a href="https://en.wikipedia.org/wiki/Alpha_to_coverage">Alpha-to-coverage</a> bridges the gap: it converts a leaf texture’s fractional alpha at the edge into an MSAA subsample coverage mask, so edges stay soft and order-independent. Add thin-leaf translucency (wrap lighting when the sun is behind the leaf) and layered vertex wind sway—classic techniques covered in <a href="https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis">GPU Gems 3, Chapter 16</a>—and cut-out cards read as living 3D foliage.</li>
+    <li><strong>Wave reflection off steep cliffs:</strong> on a gentle beach, incoming ocean waves slow down, steepen, and break through <a href="https://en.wikipedia.org/wiki/Wave_shoaling">wave shoaling</a>. When deep-water swell hits a vertical sea cliff instead, much of that wave energy reflects straight back out. Incoming and reflected wave trains interfere with each other to form choppy standing-wave patterns called <a href="https://en.wikipedia.org/wiki/Clapotis">clapotis</a>—a totally different look from beach surf once cliffs meet the sea.</li>
+  </ul>
+
+  <aside class="syslinks">
+    <strong>Systems in this post</strong>
+    <ul>
+      <li><a href="system-trees.html">Trees &amp; Scatter</a> — forests, leaf rendering, twig culling, and research credits</li>
+      <li><a href="system-terrain.html">Terrain &amp; Valleys</a> — height maps, canyons, mesas, and coasts</li>
+      <li><a href="system-ocean.html">Ocean &amp; Waves</a> — sea floor, coastal waves, and wave math</li>
+    </ul>
+  </aside>
+
+  <nav class="posts" aria-label="Posts">
+    <a href="devlog-06.html">← Devlog 06</a>
+    <a href="index.html">Showcase →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog 06: Digging Smooth Ground and Moving Water — Accretion Engine</title>
+  <meta name="description" content="Smooth terrain digging on a 1 meter voxel grid, moving streams with standing waves and waterfalls, rain rings, and fixing the torn turf edge.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><span aria-hidden="true"></span>Accretion Engine</a>
+    <a href="index.html">Showcase</a>
+    <a href="systems.html">Systems</a>
+    <a href="devlog-01.html">Devlog 01</a>
+    <a href="devlog-02.html">Devlog 02</a>
+    <a href="devlog-03.html">Devlog 03</a>
+    <a href="devlog-04.html">Devlog 04</a>
+    <a href="devlog-05.html">Devlog 05</a>
+    <a href="devlog-06.html" aria-current="page">Devlog 06</a>
+    <a href="devlog-07.html">Devlog 07</a>
+  </nav>
+</header>
+<main>
+<article>
+  <div class="byline">Kaleb Washington</div>
+  <h1><span>Devlog 06:</span> Digging Smooth Ground and Moving Water</h1>
+
+  <p>A big part of why I wanted a voxel planet in the first place is that the ground shouldn’t be painted concrete. If you want to dig a trench beside a stream and watch the water spill into it, the world ought to let you do that without turning into Minecraft cubes.</p>
+  <p>A lot of this jumped forward all at once, so I’m keeping three labels separate on this page so nothing half-finished looks shipped:</p>
+
+  <div class="status-legend" aria-label="Status key">
+    <span><b class="tag tag-dev">IN DEV</b> In the development branch, tested</span>
+    <span><b class="tag tag-building">BEING BUILT</b> Working on a branch, not in dev yet</span>
+    <span><b class="tag tag-plan">PLAN</b> On paper only</span>
+  </div>
+
+  <h2><span class="tag tag-dev">IN DEV</span> Smooth digging on a 1 meter grid</h2>
+  <p>You can dig and place ground anywhere on the planet now, and it stays smooth terrain instead of blocks. The edits are stored separately from the planet itself, which means the world still generates from its seed and only layers your changes on top.</p>
+  <p>I kept the ground at 1 meter per voxel. I thought about shrinking the voxels to get sharper detail, and decided against it. Smaller voxels blow up memory and streaming cost across a whole planet, so the detail up close has to come from the surface instead. Dug dirt is rough on purpose—soil, stones, and uneven bumps—so a hole never looks like somebody stamped a smooth sphere out of clay.</p>
+  <p>And the water actually reacts to it. If you dig a trench beside a pond or a stream, water runs right into the new cut. Around ponds you also get proper shade and wet banks, and if you dip below the surface there are light beams and drifting specks underwater.</p>
+
+  <figure>
+    <a href="assets/water-trench-filled.jpg"><img src="assets/water-trench-filled.jpg" alt="Water spilling from a pond into a freshly dug trench with wet dirt banks and surface ripples"></a>
+    <figcaption><span class="tag tag-dev">IN DEV</span> Dig a trench next to standing water and the water flows into it, wetting the cut banks as it fills.</figcaption>
+  </figure>
+
+  <h2><span class="tag tag-building">BEING BUILT</span> Streams, standing waves, drops, and rain rings</h2>
+  <p>On the moving-water branch, the stream pass is looking way closer to real running water. Here is the same stretch of ground before and after carving a channel and letting water run through it.</p>
+
+  <figure>
+    <a href="assets/water-0-before.jpg"><img src="assets/water-0-before.jpg" alt="Dry meadow before carving a stream channel"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Before the channel is cut—just dry ground.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="assets/water-1-dug.jpg"><img src="assets/water-1-dug.jpg" alt="Carved dry trench waiting for water"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> The carved bed before the water is turned on.</figcaption>
+  </figure>
+
+  <p>Once the stream runs, the behavior changes with the shape of the bed instead of scrolling one flat texture everywhere. Through shallow stretches and narrows, standing waves hold their spot over rocks and pinch points while water rushes through them. Foam only shows up where the water actually breaks or tumbles—not pasted across calm stretches.</p>
+
+  <figure>
+    <video controls loop muted playsinline preload="metadata" poster="assets/water-2-near.jpg">
+      <source src="assets/water-clip-near.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Standing waves holding their place in the current while ripples carry downstream.</figcaption>
+  </figure>
+
+  <figure>
+    <video controls loop muted playsinline preload="metadata" poster="assets/water-2-narrow.jpg">
+      <source src="assets/water-clip-narrow.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Water pinching through a narrow section and speeding up into rapids.</figcaption>
+  </figure>
+
+  <p>Where the bed drops away, the stream spills into a waterfall with white water at the lip and settles into a clear, calm pool underneath where you can still read the stones on the bottom. Low sunlight catches the moving surface cleanly too.</p>
+
+  <figure>
+    <video controls loop muted playsinline preload="metadata" poster="assets/water-2-drop.jpg">
+      <source src="assets/water-clip-drop.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> A drop into a calm pool—foam where the water tumbles, clear bed below.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="assets/water-3-low-sun-drop.jpg"><img src="assets/water-3-low-sun-drop.jpg" alt="Waterfall drop and calm pool catching a low sun glint"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> The same drop at a low sun angle, with glints catching the pool ripples.</figcaption>
+  </figure>
+
+  <p>Rain now leaves expanding rings on the stream, pools, and the open sea too.</p>
+
+  <figure>
+    <a href="assets/water-4-rain-pool.jpg"><img src="assets/water-4-rain-pool.jpg" alt="Rain streaks and expanding ripple rings across a stream pool"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Rain rings spreading across a slow stretch of the stream.</figcaption>
+  </figure>
+
+  <figure>
+    <video controls loop muted playsinline preload="metadata" poster="assets/water-rain-sea.jpg">
+      <source src="assets/water-clip-rain-sea.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Rain hitting the open ocean surface.</figcaption>
+  </figure>
+
+  <h2><span class="tag tag-building">BEING BUILT</span> Fixing the dug rim (and a weird mid-air bug)</h2>
+  <p>Staying at 1 meter per voxel came with an immediate headache: the first dug holes had zigzag rims, because the ground sits on a 1 meter grid. On the digging branch, the edge vertices now slide to where the rim actually is, which gives you a torn turf line without needing finer voxels at all.</p>
+
+  <figure>
+    <a href="assets/dig-edge-before.jpg"><img src="assets/dig-edge-before.jpg" alt="Dug pits and trenches showing torn turf edges before the grass gap fix"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> Torn hole rims after sliding the edge points—before fixing the bare grass ring around the cut.</figcaption>
+  </figure>
+
+  <p>That fixed the zigzags, and immediately showed the next problem: grass stopped 1 to 2 meters short of the hole, leaving an awkward shaved collar around every pit. That’s fixed on the branch now, so grass grows right up to the rim.</p>
+
+  <figure>
+    <a href="assets/dig-grass-after.jpg"><img src="assets/dig-grass-after.jpg" alt="Trench, pit, dirt heap, and low-sun pit after fixing grass to grow right up to the edge"></a>
+    <figcaption><span class="tag tag-building">BEING BUILT</span> After the grass fix: blades grow right up to the pit edge. You can also see the sharp corners still sitting at the foot of the dirt heap.</figcaption>
+  </figure>
+
+  <p>And then came a classic iteration bug. With the new edge in place, someone falling into a freshly dug hole could briefly freeze in mid-air. The engine was waiting on a piece of ground 4.4 meters off to the side that the player could never even touch. My laptop never tripped on it because its timing was fast enough to hide it; a slower Linux test machine caught it. The test is much stricter now, the fix passes 5 out of 5 times on my laptop (a Quadro T2000), and the Linux re-run is still coming.</p>
+  <p>A couple of visual warts are still open on that branch: sharp corners at the foot of piled-up dirt heaps, and a few thin spikes along the rim.</p>
+  <p>One quick sea update while we’re talking water: <span class="tag tag-building">BEING BUILT</span> work on curling waves has just started back up, so there’s nothing new to show yet and they aren’t in <code>dev</code>.</p>
+
+  <h2>How does it work?</h2>
+  <p>If you want to build moving water like this yourself, the core ideas are all public fluid-simulation math—no secret sauce needed:</p>
+  <ul>
+    <li><strong>Heightfield shallow-water flow:</strong> instead of simulating a full 3D block of water particles, treat the water as a 2D heightfield sitting on top of the terrain heightfield. Each grid cell tracks its water depth and how much water crosses each edge to its neighbors (often called the <a href="https://en.wikipedia.org/wiki/Shallow_water_equations">shallow-water equations</a>, or simplified as a virtual pipe model). Because water is conserved from cell to cell, digging a trench beside a pond automatically drops the height next door and pulls water in.</li>
+    <li><strong>Flow maps for surface motion:</strong> the simulation gives you a velocity vector at each cell. Feed that velocity into a <a href="https://steamcdn-a.akamaihd.net/apps/valve/2010/siggraph2010_vlachos_waterflow.pdf">flow map</a>—two phase-shifted UV lookups blended back and forth—so ripples visibly carry downstream without stretching into mush.</li>
+    <li><strong>Froude number, standing waves, and hydraulic jumps:</strong> to decide where water stays glassy versus where it piles up and foams, look up the <a href="https://en.wikipedia.org/wiki/Froude_number">Froude number</a>:</li>
+  </ul>
+  <div class="equation">
+    Fr = <span class="frac"><span>v</span><span>√(g · h)</span></span>
+  </div>
+  <p>Here <em>v</em> is the flow speed, <em>g</em> is gravity, and <em>h</em> is water depth. When Fr &lt; 1, flow is calm and subcritical; when Fr &gt; 1, the water is moving faster than a surface wave can travel upstream. Where fast shallow water hits a slower deeper pool and drops back across Fr = 1, you get a <a href="https://en.wikipedia.org/wiki/Hydraulic_jump">hydraulic jump</a>—turbulent white foam at the foot of a drop, and <a href="https://en.wikipedia.org/wiki/Standing_wave">standing waves</a> where the bed pinches or rises.</p>
+
+  <aside class="syslinks">
+    <strong>Systems in this post</strong>
+    <ul>
+      <li><a href="system-water.html">Moving Water</a> — heightfield flow, standing waves, drops, and research credits</li>
+      <li><a href="system-terrain.html">Terrain &amp; Valleys</a> — voxel ground, digging, and height maps</li>
+      <li><a href="system-ocean.html">Ocean &amp; Waves</a> — sea surface, rain rings, and wave math</li>
+    </ul>
+  </aside>
+
+  <nav class="posts" aria-label="Posts">
+    <a href="devlog-05.html">← Devlog 05</a>
+    <a href="devlog-07.html">Devlog 07 →</a>
+  </nav>
+</article>
+</main>
+<footer>Accretion Engine dev log — Kaleb Washington</footer>
+</body>
+</html>

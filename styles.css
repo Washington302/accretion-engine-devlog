@@ -23,7 +23,7 @@ a:hover { color: white }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
 header, footer { background: #080e18; border-bottom: 1px solid var(--line) }
 nav, .brand, .actions { display: flex; align-items: center }
-header nav { gap: clamp(1rem, 3vw, 2.6rem); flex-wrap: wrap }
+header nav { gap: clamp(.75rem, 1.5vw, 1.45rem); flex-wrap: wrap }
 header a, .posts a { white-space: nowrap }
 .posts { flex-wrap: wrap }
 nav a, .actions a, .cards a { text-decoration: none; font-weight: 600 }
@@ -148,7 +148,7 @@ article aside.syslinks + nav.posts { margin-top: 1.5rem }
   .actions { gap: 1rem; font-size: .87rem }
 }
 @media (max-width: 620px) {
-  header nav { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; column-gap: .5rem }
+  header nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; column-gap: .5rem }
   .brand { grid-column: 1 / -1 }
   .hero { background: radial-gradient(circle at 50% 20%, #123258, #060d19 58%) }
   .planet { top: 2rem; right: 27%; width: 46%; transform: none }
@@ -159,3 +159,20 @@ article aside.syslinks + nav.posts { margin-top: 1.5rem }
   .equation { padding: .75rem; font-size: 1em }
   .group { margin-top: 2rem }
 }
+
+/* Status tags for IN DEV / BEING BUILT / PLAN */
+.status-legend {
+  display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center;
+  margin: 1.5rem 0 2rem; padding: .95rem 1.15rem;
+  border: 1px solid var(--line); border-radius: .75rem; background: var(--panel);
+  font-size: .9rem; color: var(--muted);
+}
+.status-legend span { display: inline-flex; align-items: center; gap: .45rem }
+.tag {
+  display: inline-block; padding: .16rem .52rem; border-radius: .35rem;
+  font: 700 .72rem/1.35 Consolas, monospace; letter-spacing: .08em; text-transform: uppercase;
+  vertical-align: middle; margin-right: .45rem; white-space: nowrap; flex-shrink: 0;
+}
+.tag-dev { background: #103635; color: #7af2e3; border: 1px solid #2b7b77 }
+.tag-building { background: #362a11; color: #ffd479; border: 1px solid #8a6a24 }
+.tag-plan { background: #1d263b; color: #a7c5ff; border: 1px solid #415987 }

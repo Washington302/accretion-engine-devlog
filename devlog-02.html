@@ -18,6 +18,8 @@
     <a href="devlog-03.html">Devlog 03</a>
     <a href="devlog-04.html">Devlog 04</a>
     <a href="devlog-05.html">Devlog 05</a>
+    <a href="devlog-06.html">Devlog 06</a>
+    <a href="devlog-07.html">Devlog 07</a>
   </nav>
 </header>
 <main>
@@ -74,11 +76,11 @@
   <p>The ocean is drawn on a sphere at sea level, with the FFT waves near the camera fading into a smooth sphere toward the horizon.</p>
   <h2>How it got here</h2>
   <ul>
-    <li><strong>December 1:</strong> the early decisions were written down: units, double precision, a 500 km default radius, and Transvoxel over skirts.</li>
-    <li><strong>December 3:</strong> the first commit. It already had the 500 km voxel planet, octree level-of-detail streaming with Transvoxel seams, and the editor.</li>
-    <li><strong>December 4:</strong> the atmosphere and the ocean landed, along with GPU-driven drawing and particles.</li>
-    <li><strong>December 5 to 11:</strong> the baked geography came over, level of detail driven by on-screen error, shore fixes for the ocean, and the material and effects editors.</li>
-    <li><strong>December 12:</strong> a checkpoint with the material and effects editors and the terrain modules: the geography grid, macro relief, ocean coverage and surface detail.</li>
+    <li><strong>Early architecture:</strong> the early decisions were written down: units, double precision, a 500 km default radius, and Transvoxel over skirts.</li>
+    <li><strong>First commit:</strong> the first commit. It already had the 500 km voxel planet, octree level-of-detail streaming with Transvoxel seams, and the editor.</li>
+    <li><strong>Atmosphere and ocean:</strong> the atmosphere and the ocean landed, along with GPU-driven drawing and particles.</li>
+    <li><strong>Geography and shores:</strong> the baked geography came over, level of detail driven by on-screen error, shore fixes for the ocean, and the material and effects editors.</li>
+    <li><strong>Editors and terrain checkpoint:</strong> a checkpoint with the material and effects editors and the terrain modules: the geography grid, macro relief, ocean coverage and surface detail.</li>
   </ul>
   <h2>What's rough</h2>
   <p>It's not done, and some of it is rough. Coastlines look stair-stepped from orbit. Up close, the coasts look flat until the surface detail lands, and shorelines come out straight where a smooth slope meets the sea. Terrain loads slower since the new model, about 1.5 to 2 times slower. There are still "dashes on the horizon" to chase down, and when planets spin, only the active planet draws correctly.</p>
